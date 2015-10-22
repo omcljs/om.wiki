@@ -14,7 +14,7 @@
 
 * [[Quick Start (om.next)]]
 * [[Components, Identity & Normalization]]
-* [[Dynamic Queries]]
+* [[Queries With Unions]]
 * [[DataScript Integration Tutorial]]
 * [[Remote Synchronization Tutorial]], NOT DONE
 * [[Documentation (om.next)]], NOT DONE
