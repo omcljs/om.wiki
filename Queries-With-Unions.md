@@ -131,9 +131,8 @@ the props of the subitem it will present.
 
 Finally notice that because queries are just regular ClojureScript
 data we can easy make sure that we get some extra bit of
-information. We take on the fact that we will want to read
-`:favorites` to each subquery. We will be writing shared favoriting
-logic shortly.
+information. We tack on the `:favorites` to each subquery. We will be
+writing shared favoriting logic shortly.
 
 Before we do that let's verify that we can normalize the data.
 
