@@ -21,7 +21,7 @@ performance and Om Next supports it out of the box.
 
 Om Next parsing works in two modes. The first which we've already seen
 takes **query expressions** and turns them into a data tree ready to
-be fed into component props. However we haven't yet demonstrate that
+be fed into component props. However we haven't yet demonstrated that
 Om Next *also* supports a parsing mode to derive new **query
 expressions** that cannot be resolved on the client. This feature
 enables transparent synchronization with a remote service. We'll see
