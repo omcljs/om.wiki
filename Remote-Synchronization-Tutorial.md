@@ -29,7 +29,19 @@ this synchronization component in detail later, but first we'll examine how
 this architecture permits us to recover HTTP caching.
 
 At this point we assume you are now comfortable with Figwheel
-configuration and will not cover setup.
+configuration and will not cover setup. However note that this
+tutorial requires some different dependencies, you `project.clj`
+should look like the following:
+
+```clj
+(defproject om-tutorial "0.1.0-SNAPSHOT"
+  :description "My first Om program!"
+  :dependencies [[org.clojure/clojure "1.7.0"]
+                 [org.clojure/clojurescript "1.7.145"]
+                 [org.omcljs/om "1.0.0-alpha7"]
+                 [com.cognitect/transit-cljs "0.8.225"]
+                 [figwheel-sidecar "0.4.0" :scope "provided"]])
+```
 
 ## Message Forwarding
 
@@ -47,31 +59,31 @@ from the following URL:
 ```
 
 If a user is logged in, after rendering the unadorned dashboard we may
-make a second request for the users dynamic modifications with
+make a second request for a user's dynamic modifications to the stream with
 a different end point:
 
 ```
 /dashboard/user/id/favorites
 ```
 
-We would then modify the UI to reflect this merged view.
+We would then modify the UI views to reflect this merged state.
 
-In Om Next of course we represent the query as a recursive data
-structure not a simple URL. How can we recover the benefits of HTTP
+The problem is that Om Next we represent the query as a recursive data
+structure not a simple URL. So how can we recover the benefits of HTTP
 caching?
 
 As it turns out we can easily filter out the **static** part of the
-message from the **dynamic** part of the message and also make two
-requests. The **static** part of the message can be trivially hashed.
+message from the **dynamic** part of the message, the **static** part
+of the message can be trivially hashed, and we can make two requests
+as we did before.
 
 Let's see how! We'll be using the same data as
 [[Queries With Unions]].
 
 ### Remotes
 
-Our code looks more or the less the same as before. In this part of
-the tutorial we're not at all concerned with what the UI looks like so
-we're not providing those parts:
+In this part of the tutorial we're not at all concerned with what the
+UI looks like so we're not providing those parts:
 
 ```clj
 (ns om-tutorial.core
@@ -143,7 +155,8 @@ we're not providing those parts:
 (defmulti read om/dispatch)
 ```
 
-So far so good. Let's take a look at our read method:
+So far so good. Let's take a look at our read method. It does a bit
+more than we've encountered before. We've also added some simple helpers:
 
 ```clj
 (defmethod read :dashboard/items
@@ -151,11 +164,68 @@ So far so good. Let's take a look at our read method:
   (let [st @state]
     {:value   (into [] (map #(get-in st %)) (get st k))
      :dynamic (update-in ast [:sel]
-                #(-> (for [[k _] %]
-                       [[k [:favorites]]])
+                #(->> (for [[k _] %]
+                        [[k [:favorites]]])
                   (into {})))
      :static  (update-in ast [:sel]
-                #(-> (for [[k v] %]
-                       [k (into [] (remove #{:favorites}) v)])
+                #(->> (for [[k v] %]
+                        [k (into [] (remove #{:favorites}) v)])
                   (into {})))}))
+
+(defn sha-256 [s]
+  (let [sha (Sha256.)
+        _   (.update sha s)]
+    (gcrypt/byteArrayToHex (.digest sha))))
+
+(def p (om/parser {:read read}))
+(def w (t/writer :json))
+(def app-state (atom (om/normalize Dashboard init-data true)))
 ```
+
+Notice that all read (and mutation) funciton receive a simple AST
+(Abstract Syntax Tree) representing the current portion of the
+query. In our map besides returning `:value` we can also return
+modified query fragments to produce difference queries.
+
+Let's see this in action at the REPL:
+
+```clj
+(p {:state app-state} (om/get-query Dashboard) :static)
+```
+
+The result should be familiar except we're missing the `:favorites`
+key. If you examine the `:static` key in the read function above it
+should now clear what's going on. We're changing each selector in the
+union query.
+
+Try the following:
+
+```clj
+(str "/AI/"
+  (.substring 
+    (sha-256 
+      (t/write w 
+        (p {:state app-state} (om/get-query Dashboard) :static)))
+    0 16))
+;; "/api/02e397cc1447d688"
+```
+
+You should see the exact same URL on your machine.
+
+When we write our send function when we request the `:static` portion
+of the message we'll use this convenient URL.
+
+Now what about the dynamic query?
+
+```clj
+(p {:state app-state} (om/get-query Dashboard) :dynamic)
+;; [{:dashboard/items
+;;   {:dashboard/post    [:favorites],
+;;    :dashboard/photo   [:favorites], 
+;;    :dashboard/graphic [:favorites]}}]
+```
+
+There's our dynamic query.
+
+Using the same parsing infrastructure we can present local state, HTTP
+cached state, and the users dynamic selections without issue.
