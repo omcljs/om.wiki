@@ -29,7 +29,7 @@ For many reasons, you will want to access cursors outside the root component or 
 
 Root components get cursors created from the atom itself. The atom and all cursors derived from the root cursor stay in sync during all modifications.
 
-You can create sub-cursors from cursors by just calling `get` or `get-in` on them (works only during the render phase). There's a gotcha: if the value returned by `get` is a map or a vector, you’ll get a sub-cursor pointing to it. If it's a primitive value, you'll get a primitive value, not a cursor.
+You can create sub-cursors from cursors by just calling `get` or `get-in` on them (works only during the render phase). There's a gotcha: if the value returned by `get` is a map or a vector, you’ll get a sub-cursor pointing to it. If it's a primitive value or nil, you'll get the primitive value (or nil), not a cursor.
 
 In short:
 
@@ -77,6 +77,8 @@ Cursors can propagate changes back to the original atom. For that purpose, `tran
                           (om/transact! cursor [0] inc))}
 			  "Click")))))
 ```
+
+Updating values that *might* be nil requires some extra care. You can't pass a sub-cursor (see previous section) to `transact!` in these cases, because the "cursor" itself will also be nil. You can work around this by passing a parent cursor, and using the longer form of `transact!` (see the API docs) which takes a target key as an additional argument. 
 
 ## Consistency and observability
 
