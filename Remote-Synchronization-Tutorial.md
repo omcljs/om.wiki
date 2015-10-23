@@ -210,12 +210,10 @@ union query.
 Try the following:
 
 ```clj
-(str "/api/"
-  (.substring 
-    (sha-256 
-      (t/write w 
-        (p {:state app-state} (om/get-query Dashboard) :static)))
-    0 16))
+(let [query (p {:state app-state} (om/get-query Dashboard) :static)
+      json  (t/write w query)
+      hash  (.substring (sha-256 json) 0 16)]
+    (str "/api/" hash))
 ;; "/api/02e397cc1447d688"
 ```
 
