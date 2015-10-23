@@ -156,7 +156,15 @@ UI looks like so we're not providing those parts:
 ```
 
 So far so good. Let's take a look at our read method. It does a bit
-more than we've encountered before. We've also added some simple helpers:
+more than we've encountered before. We've also added some simple
+helpers.
+
+The result of this read function returns not only the value but also
+the query for a variety of **remotes**. Later we'll see that when
+constructing the reconciler we'll pass along a list of **remotes**.
+In this case we have our local state provided by `:value`, a
+`:dynamic` portion of the query we'll pass along, and a `:static`
+portion of the query we'll pass along:
 
 ```clj
 (defmethod read :dashboard/items
