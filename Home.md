@@ -15,6 +15,6 @@
 * [[Quick Start (om.next)]]
 * [[Components, Identity & Normalization]]
 * [[Queries With Unions]]
+* [[Remote Synchronization Tutorial]], HTTP Caching & Remote Integrations
 * [[DataScript Integration Tutorial]]
-* [[Remote Synchronization Tutorial]], NOT DONE
 * [[Documentation (om.next)]], NOT DONE
