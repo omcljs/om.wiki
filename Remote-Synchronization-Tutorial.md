@@ -191,7 +191,7 @@ we'll use the `:static` portion to compute a specific URL.
 (def app-state (atom (om/normalize Dashboard init-data true)))
 ```
 
-Notice that all read (and mutation) funciton receive a simple AST
+Notice that all read (and mutation) functions receive a simple AST
 (Abstract Syntax Tree) representing the current portion of the
 query. In our map besides returning `:value` we can also return
 modified query fragments to produce difference queries.
