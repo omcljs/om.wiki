@@ -204,7 +204,7 @@ Let's see this in action at the REPL:
 
 The result should be familiar except we're missing the `:favorites`
 key. If you examine the `:static` key in the read function above it
-should now clear what's going on. We're changing each selector in the
+should now be clear what's going on. We're changing each selector in the
 union query.
 
 Try the following:
