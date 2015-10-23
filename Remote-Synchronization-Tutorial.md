@@ -21,11 +21,12 @@ performance and Om Next supports it out of the box.
 
 Om Next parsing works in two modes. The first which we've already seen
 takes **query expressions** and turns them into a data tree ready to
-fed into component props. Om Next also supports parsing in order to
-get a new **query expression** that cannot be resolved on the
-client. This support transparent synchronization with a remote
-service. We'll see this in action later, but first we'll examine how
-this architecture allows use to recover HTTP caching.
+be fed into component props. However we haven't yet demonstrate that
+Om Next *also* supports a parsing mode to derive new **query
+expressions** that cannot be resolved on the client. This feature
+enables transparent synchronization with a remote service. We'll see
+this synchronization component in later, but first we'll examine how
+this architecture permits us to recover HTTP caching.
 
 At this point we assume you are now comfortable with Figwheel
 configuration and will not cover setup.
