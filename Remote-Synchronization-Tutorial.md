@@ -167,6 +167,9 @@ In this case we have our local state provided by `:value`, the
 service as well as the `:static` portion. The only difference is that
 we'll use the `:static` portion to compute a specific URL.
 
+*There is nothing special about these remotes, you can call them
+ whatever you want and list as many as you like*.
+
 ```clj
 (defmethod read :dashboard/items
   [{:keys [state ast]} k _]
