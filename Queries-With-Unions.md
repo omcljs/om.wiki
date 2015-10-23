@@ -12,7 +12,7 @@ proceeding.
 
 Many useful user interfaces present heterogeneous content in the form
 of a scrollable list - "Dashboard" or "Stream" view. However, so far the joins
-we have represent have only shown homogeneous content. In the
+we have represented have only shown homogeneous content. In the
 following section we'll show how Om Next support this extremely
 popular form of presentation.
 
