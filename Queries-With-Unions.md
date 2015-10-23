@@ -1,7 +1,7 @@
 > **DO NOT EDIT THIS PAGE**: This page is under heavy active
 > development.
 
-## Introdution
+## Introduction
 
 The [[Quick Start (om.next)]] introduces Om Next
 fundamentals. [[Components, Identity & Normalization]] covers
