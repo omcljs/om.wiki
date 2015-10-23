@@ -123,11 +123,11 @@ like via the Figwheel REPL:
 ;;    :dashboard/graphic [:id :type :title :image :favorites]}}]
 ```
 
-It should now be clear that join that contain heterogenous information
-are represented as maps with entries for each potential subquery.
+It should now be clear that joins that contain heterogeneous information
+are represented as maps with entries for each possible subquery.
 
-Also note that `DashboardItem`'s ident implementation is computed from
-the props.
+Also note that `DashboardItem`'s `Ident` implementation is computed from
+the props of the subitem it will present.
 
 Finally notice that because queries are just regular ClojureScript
 data we can easy make sure that we get some extra bit of
