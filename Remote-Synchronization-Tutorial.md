@@ -219,7 +219,7 @@ Try the following:
 
 You should see the exact same URL on your machine.
 
-When we write our send function when we request the `:static` portion
+When we write our `send` function and we request the `:static` portion
 of the message we'll use this convenient URL.
 
 Now what about the dynamic query?
