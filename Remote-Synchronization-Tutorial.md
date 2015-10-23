@@ -30,7 +30,7 @@ this architecture permits us to recover HTTP caching.
 
 At this point we assume you are now comfortable with Figwheel
 configuration and will not cover setup. However note that this
-tutorial requires some different dependencies, you `project.clj`
+tutorial requires some different dependencies, your `project.clj`
 should look like the following:
 
 ```clj
