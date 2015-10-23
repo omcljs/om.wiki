@@ -201,7 +201,7 @@ union query.
 Try the following:
 
 ```clj
-(str "/AI/"
+(str "/api/"
   (.substring 
     (sha-256 
       (t/write w 
