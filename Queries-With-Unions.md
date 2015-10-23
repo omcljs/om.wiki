@@ -13,10 +13,11 @@ proceeding.
 Many useful user interfaces present heterogeneous content in the form
 of a scrollable list - "Dashboard" or "Stream" view. However, so far the joins
 we have represented have only shown homogeneous content. In the
-following section we'll show how Om Next support this extremely
+following section we'll show how Om Next easily supports this
 popular form of presentation.
 
-We assume you are now comfortable with Figwheel configuration.
+At this point we assume you are now comfortable with Figwheel
+configuration and will not cover setup.
 
 ## Heterogeneous Data
 
