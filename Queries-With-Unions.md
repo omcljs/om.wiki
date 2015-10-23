@@ -193,7 +193,11 @@ You should see the following data printed back out:
 
 Looks great!
 
-## Appendix
+There really isn't anything more to do that we haven't already seen
+before. We add a transaction so we can favorite things in the
+timeline. But that's about it!
+
+## Putting It All Together
 
 The complete code follows:
 
@@ -340,3 +344,4 @@ The complete code follows:
 
 (om/add-root! reconciler Dashboard (gdom/getElement "app"))
 ```
+
