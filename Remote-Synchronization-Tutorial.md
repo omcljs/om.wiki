@@ -68,7 +68,7 @@ a different end point:
 
 We would then modify the UI views to reflect this merged state.
 
-The problem is that Om Next we represent the query as a recursive data
+The problem is that in Om Next we represent the query as a recursive data
 structure not a simple URL. So how can we recover the benefits of HTTP
 caching?
 
