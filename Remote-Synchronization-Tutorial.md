@@ -234,5 +234,6 @@ Now what about the dynamic query?
 
 There's our dynamic query.
 
-Using the same parsing infrastructure we can present local state, HTTP
-cached state, and the user's dynamic query without issue.
+Using the same parsing infrastructure we can present a merged view of
+local state, HTTP cached state, and the user's dynamic query without
+issue.
