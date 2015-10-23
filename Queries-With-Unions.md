@@ -22,11 +22,10 @@ configuration and will not cover setup.
 ## Heterogeneous Data
 
 Lets assume we are building a live dashboard which will host many
-different kinds of widgets. The type of widgets are in fact known but
-it does seem to complicate the query. We'll see that this case does
-not actually present many challenges.
+different kinds of widgets. We'll see that this case does
+not actually present any challenges.
 
-Assume our data looks something like the following
+Assume our data looks something like the following:
 
 ```clj
 (ns om-tutorial.core
