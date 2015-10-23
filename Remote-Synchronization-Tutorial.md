@@ -33,8 +33,7 @@ configuration and will not cover setup.
 
 ## Message Forwarding
 
-> The big idea is "messaging"
-> - Alan Kay
+> *The big idea is "messaging" - Alan Kay*
 
 Imagine we are designing a live dashboard. This live dashboard will
 attract a large number of users. Most of these users will simply read
