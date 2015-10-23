@@ -25,7 +25,7 @@ be fed into component props. However we haven't yet demonstrate that
 Om Next *also* supports a parsing mode to derive new **query
 expressions** that cannot be resolved on the client. This feature
 enables transparent synchronization with a remote service. We'll see
-this synchronization component in later, but first we'll examine how
+this synchronization component in detail later, but first we'll examine how
 this architecture permits us to recover HTTP caching.
 
 At this point we assume you are now comfortable with Figwheel
