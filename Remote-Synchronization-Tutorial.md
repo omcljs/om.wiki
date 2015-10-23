@@ -162,9 +162,10 @@ helpers.
 The result of this read function returns not only the value but also
 the query for a variety of **remotes**. Later we'll see that when
 constructing the reconciler we'll pass along a list of **remotes**.
-In this case we have our local state provided by `:value`, a
-`:dynamic` portion of the query we'll pass along, and a `:static`
-portion of the query we'll pass along:
+In this case we have our local state provided by `:value`, the
+`:dynamic` portion of the query will be passed along to a remote
+service as well as the `:static` portion. The only difference is that
+we'll use the `:static` portion to compute a specific URL.
 
 ```clj
 (defmethod read :dashboard/items
