@@ -194,7 +194,7 @@ we'll use the `:static` portion to compute a specific URL.
 Notice that all read (and mutation) functions receive a simple AST
 (Abstract Syntax Tree) representing the current portion of the
 query. In our map besides returning `:value` we can also return
-modified query fragments to produce difference queries.
+modified query fragments to produce different queries.
 
 Let's see this in action at the REPL:
 
