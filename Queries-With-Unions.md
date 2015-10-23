@@ -108,10 +108,10 @@ Add the following code to your file:
 ```
 
 Of these the only one that should be at all surprising is
-`DashboardItem`. Instead of return a vector it returns a map.
+`DashboardItem`. Instead of returning a vector it returns a map.
 
 Lets use `om.next/get-query` to examine what the total query looks
-like via the FigWheel REAL:
+like via the Figwheel REPL:
 
 ```clj
 (in-ns 'om.tutorial)
