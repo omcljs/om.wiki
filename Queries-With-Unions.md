@@ -130,9 +130,9 @@ Also note that `DashboardItem`'s `Ident` implementation is computed from
 the props of the subitem it will present.
 
 Finally notice that because queries are just regular ClojureScript
-data we can easy make sure that we get some extra bit of
-information. We tack on `:favorites` to each subquery. We will be
-writing shared favoriting logic shortly.
+data we can easily we get some extra bit of information. We tack on
+`:favorites` to each subquery. We will be writing shared favoriting
+logic shortly.
 
 Before we do that let's verify that we can normalize the data.
 
