@@ -20,6 +20,179 @@ We assume you are now comfortable with Figwheel configuration.
 
 ## Heterogeneous Data
 
+Lets assume we are building a live dashboard which will host many
+different kinds of widgets. The type of widgets are in fact known but
+it does seem to complicate the query. We'll see that this case does
+not actually present many challenges.
+
+Assume our data looks something like the following
+
+```clj
+(ns om-tutorial.core
+  (:require [goog.dom :as gdom]
+            [om.next :as om :refer-macros [defui]]
+            [om.dom :as dom]
+            [cljs.pprint :as pprint]))
+
+(enable-console-print!)
+
+(def init-data
+  {:dashboard/items
+   [{:id 0 :type :dashboard/post
+     :author "Laura Smith"
+     :title "A Post!"
+     :content "Lorem ipsum dolor sit amet, quem atomorum te quo"
+     :favorites 0}
+    {:id 1 :type :dashboard/photo
+     :title "A Photo!"
+     :image "photo.jpg"
+     :caption "Lorem ipsum"
+     :favorites 0}
+    {:id 2 :type :dashboard/post
+     :author "Jim Jacobs"
+     :title "Another Post!"
+     :content "Lorem ipsum dolor sit amet, quem atomorum te quo"
+     :favorites 0}
+    {:id 3 :type :dashboard/graphic
+     :title "Charts and Stufff!"
+     :image "chart.jpg"
+     :favorites 0}
+    {:id 4 :type :dashboard/post
+     :author "May Fields"
+     :title "Yet Another Post!"
+     :content "Lorem ipsum dolor sit amet, quem atomorum te quo"
+     :favorites 0}]})
+```
+
+As before the very first step we're interested in is writing some
+queries. We won't proceed until we can get the data into a desirable
+form.
+
+### The Queries
+
+Add the following code to your file:
+
+```clj
+(defui Post
+  static om/IQuery
+  (query [this]
+    [:id :type :title :author :content]))
+
+(defui Photo
+  static om/IQuery
+  (query [this]
+    [:id :type :title :image :caption]))
+
+(defui Graphic
+  static om/IQuery
+  (query [this]
+    [:id :type :title :image]))
+
+(defui DashboardItem
+  static om/Ident
+  (ident [this {:keys [id type]}]
+    [type id])
+  static om/IQuery
+  (query [this]
+    (zipmap
+      [:dashboard/post :dashboard/photo :dashboard/graphic]
+      (map #(conj % :favorites)
+        [(om/get-query Post)
+         (om/get-query Photo)
+         (om/get-query Graphic)]))))
+
+(defui Dashboard
+  static om/IQuery
+  (query [this]
+    [{:dashboard/items (om/get-query DashboardItem)}]))
+```
+
+Of these the only one that should be at all surprising is
+`DashboardItem`. Instead of return a vector it returns a map.
+
+Lets use `om.next/get-query` to examine what the total query looks
+like via the FigWheel REAL:
+
+```clj
+(in-ns 'om.tutorial)
+(om/get-query Dashboard)
+;; =>
+;; [{:dashboard/items
+;;   {:dashboard/post    [:id :type :title :author :content :favorites],
+;;    :dashboard/photo   [:id :type :title :image :caption :favorites],
+;;    :dashboard/graphic [:id :type :title :image :favorites]}}]
+```
+
+It should now be clear that join that contain heterogenous information
+are represented as maps with entries for each potential subquery.
+
+Also note that `DashboardItem`'s ident implementation is computed from
+the props.
+
+Finally notice that because queries are just regular ClojureScript
+data we can easy make sure that we get some extra bit of
+information. We will be writing shared favoriting logic.
+
+Before we do that let's verify that we can normalize the data.
+
+### Normalization
+
+At the REPL try the following:
+
+```clj
+(om/normalize Dashboard init-data true)
+```
+
+You should see the following data printed back out:
+
+```clj
+{:dashboard/items
+ [[:dashboard/post 0]
+  [:dashboard/photo 1]
+  [:dashboard/post 2]
+  [:dashboard/graphic 3]
+  [:dashboard/post 4]],
+ :dashboard/post
+ {0
+  {:id 0,
+   :type :dashboard/post,
+   :title "A Post!",
+   :author "Laura Smith",
+   :content "Lorem ipsum dolor sit amet, quem atomorum te quo",
+   :favorites 0},
+  2
+  {:id 2,
+   :type :dashboard/post,
+   :title "Another Post!",
+   :author "Jim Jacobs",
+   :content "Lorem ipsum dolor sit amet, quem atomorum te quo",
+   :favorites 0},
+  4
+  {:id 4,
+   :type :dashboard/post,
+   :title "Yet Another Post!",
+   :author "May Fields",
+   :content "Lorem ipsum dolor sit amet, quem atomorum te quo",
+   :favorites 0}},
+ :dashboard/photo
+ {1
+  {:id 1,
+   :type :dashboard/photo,
+   :title "A Photo!",
+   :image "photo.jpg",
+   :caption "Lorem ipsum",
+   :favorites 0}},
+ :dashboard/graphic
+ {3
+  {:id 3,
+   :type :dashboard/graphic,
+   :title "Charts and Stufff!", 
+   :image "chart.jpg", 
+   :favorites 0}}}
+```
+
+Looks great!
+
 ## Appendix
 
 The complete code follows:
