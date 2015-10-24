@@ -177,7 +177,7 @@ we'll use the `:static` portion to compute a specific URL.
     {:value   (into [] (map #(get-in st %)) (get st k))
      :dynamic (update-in ast [:sel]
                 #(->> (for [[k _] %]
-                        [[k [:favorites]]])
+                        [k [:favorites]])
                   (into {})))
      :static  (update-in ast [:sel]
                 #(->> (for [[k v] %]
