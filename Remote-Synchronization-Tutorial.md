@@ -10,12 +10,13 @@ proceeding.
 
 ### HTTP Caching
 
-Neither Relay nor Falcor currently make any attempt to solve the HTTP
-caching problem. While this may be fine when operating at scale with a
-large pool of performance experts to draw from, smaller teams must be
-able leverage standard performance advice. HTTP caching is one of
-the most tried and true techniques for enhancing web application
-performance and Om Next supports it out of the box.
+While Relay & Falcor both provide good overall caching stories,
+neither make any attempt to solve the HTTP caching problem. While this
+may be fine when operating at scale with a large pool of performance
+experts to draw from, smaller teams must be able leverage standard
+performance advice. HTTP caching is one of the most tried and true
+techniques for enhancing web application performance and Om Next
+supports it out of the box.
 
 ### Remotes
 
