@@ -809,4 +809,4 @@ seamless integration of custom stores or remote services. The
 following links provide more details:
 
 * [[DataScript Integration Tutorial]]
-* [[Datomic Integration Tutorial]]
+* [[Remote Synchronization Tutorial]]
