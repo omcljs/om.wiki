@@ -114,7 +114,7 @@ Lets use `om.next/get-query` to examine what the total query looks
 like via the Figwheel REPL:
 
 ```clj
-(in-ns 'om.tutorial)
+(in-ns 'om.tutorial.core)
 (om/get-query Dashboard)
 ;; =>
 ;; [{:dashboard/items
