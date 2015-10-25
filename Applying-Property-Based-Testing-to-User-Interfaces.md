@@ -30,7 +30,7 @@ complete and consistent snapshot. Not only that, React's approach to
 rendering means that the data should closely correspond to the shape
 of the UI. This correspondence is further strengthened when embracing
 a component co-located query model - the UI data tree must precisely
-match the component tree. And because mutations are refied it is a
+match the component tree. And because mutations are reified it is a
 simple matter to fabricate a series of mutation expressions to test
 some invariant.
 
