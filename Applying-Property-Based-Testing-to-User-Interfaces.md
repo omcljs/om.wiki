@@ -139,7 +139,7 @@ normalize this information.
 ```
 
 We use a new helper, `om.next/denormalize` to avoid having to manually
-join in refererences.
+join in references.
 
 Let's define our mutations. First let's do `friend/add`:
 
