@@ -410,9 +410,9 @@ This should succeed.
 
 ## Conclusion
 
-The fundamental problem with automating testing of user interface
-reduces to obstacles to modeling the user. By removing all such
-obstacles Om Next makes it possible to deliver confidence with
+The fundamental problem with automating testing of user interfaces
+reduces to obstacles around modeling the user. By removing all such
+obstacles Om Next makes it possible to deliver confidence without
 actually providing any specific features around testability.
 
 *Model the user*.
