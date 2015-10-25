@@ -79,7 +79,7 @@ However your `project.clj` should look like the following:
 ## Building the UI Model
 
 We will build the state and state transition model for a simple
-application. This simple application has a few concepts: people,
+application. This simple application has a few concepts, people,
 friends, and two friending operations - add and remove.
 
 Your ns form should look like the following:
@@ -192,7 +192,7 @@ We now define some useful top levels:
 (def parser (om/parser {:read read :mutate mutate}))
 ```
 
-## Poperty Based Testing
+## Property Based Testing
 
 The first thing that we need to be able to do is generate random
 transactions. A huge part of property based testing is that by writing
