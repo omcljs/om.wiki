@@ -28,7 +28,7 @@ for anything beyond platform specfic transient styling and
 animations. Thus every critical state of an Om Next application is a
 complete and consistent snapshot. Not only that, React's approach to
 rendering means that the data should closely correspond to the shape
-of the UI. This correspondence is further strengthened in whne
+of the UI. This correspondence is further strengthened when
 embracing a component co-located query model - the UI data tree must
 precisely match the component tree. Not only that the mutation model
 is completely managed - it is simple to fabricate a series of mutation
