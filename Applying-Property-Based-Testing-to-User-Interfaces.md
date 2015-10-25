@@ -79,7 +79,7 @@ However your `project.clj` should look like the following:
 ## Building the UI Model
 
 We will build the state and state transition model for a simple
-application. This simple application has a few concepts, people,
+application. This simple application has a few concepts: people,
 friends, and two friending operations - add and remove.
 
 Your ns form should look like the following:
