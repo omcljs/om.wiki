@@ -52,7 +52,7 @@ We will see how Om Next's architecture when paired with
 dramatically increase our confidence in the correctness of user
 interface code with minimal effort. We will use
 [test.check](https://github.com/clojure/test.check) a robust and
-feature implementation of the property based testing methodology. Even
+featureful implementation of the property based testing methodology. Even
 if you are not familiar with property based testing, the benefits will
 become immediately clear.
 
