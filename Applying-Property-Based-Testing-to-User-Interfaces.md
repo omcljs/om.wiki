@@ -242,7 +242,7 @@ something unexpected. If it's not in the UI data tree it won't be
 present in a stateless view derived from it.
 
 The other reason to focus on the *UI data tree* is that
-this is what the user actually interacts again. They click buttons,
+this is what the user actually interacts against. They click buttons,
 move mice, type keys, and gesture to generate a stream of transactions
 that transition the normalized state that we then denormalize yet
 again to present feedback to the user.
