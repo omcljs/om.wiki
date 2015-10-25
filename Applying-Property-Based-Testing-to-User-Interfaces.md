@@ -235,9 +235,9 @@ transactions containing friend adds and removes.
 
 ### Model the User
 
-We'll focus on testing the *UI data tree*. This allows us test the
+We'll focus on testing the *UI data tree*. This allows us to test the
 normalized model since the UI data tree is completly dreived from it, but
-it also gives us good confidence that the user will never see
+it also gives us confidence that the user will never see
 something unexpected. If it's not in the UI data tree it wont't be
 presented in a stateless view.
 
