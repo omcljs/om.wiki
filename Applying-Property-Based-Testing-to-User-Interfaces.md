@@ -422,7 +422,7 @@ actually providing any specific features around testability.
 The entire correct final source code follows:
 
 ```clj
-(ns ui-check.core
+(ns om-tutorial.core
   (:require [goog.dom :as gdom]
             [clojure.test.check :as tc]
             [clojure.test.check.generators :as gen]
