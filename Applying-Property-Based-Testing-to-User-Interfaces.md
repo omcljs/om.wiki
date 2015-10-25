@@ -23,14 +23,16 @@ automated testing of user interfaces.
 ### Better Foundations
 
 Om Next discourages building user interfaces on quicksand - there are
-no mutable objects graphs and there no mutable views. Every state of
-the application is a complete and consistent snapshot. Not only that,
-React's approach to rendering means that the data should closely
-correspond to the shape of the UI. This correspondence is further
-strengthened in whne embracing a component co-located query model -
-the UI data tree must precisely match the component tree. Not only
-that the mutation model is completely managed - it is simple to
-fabricate a series of mutation expressions to test some invariant.
+no mutable objects graphs and using local mutation is discourage for
+anything beyond platform specfic transient styling and
+animations. Thus every critical state of an Om Next application is a
+complete and consistent snapshot. Not only that, React's approach to
+rendering means that the data should closely correspond to the shape
+of the UI. This correspondence is further strengthened in whne
+embracing a component co-located query model - the UI data tree must
+precisely match the component tree. Not only that the mutation model
+is completely managed - it is simple to fabricate a series of mutation
+expressions to test some invariant.
 
 *This means we have something to test state transitions again without
 rendering at all.*
