@@ -252,9 +252,12 @@ produce some unexpected series of transactions that could put the UI
 into a corrupted state. So we want to model the user as process and
 test this.
 
-This bears repeat. If you want to increase confidence in the
-correctness of user interfaces code *model the user*. Anything less
-than this is not testing anything of importance.
+This bears repeating.
+
+> If you want to increase confidence in the
+> correctness of user interfaces code **model the user**.
+
+Anything less than this is not testing anything of importance.
 
 ### Preventing Self Friending
 
