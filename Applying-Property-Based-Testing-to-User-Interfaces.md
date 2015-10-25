@@ -22,9 +22,9 @@ automated testing of user interfaces.
 
 ### Better Foundations
 
-Om Next discourages building user interfaces on quicksand - there are
-no mutable objects graphs and using local mutation is discourage for
-anything beyond platform specfic transient styling and
+In Om Next you do not construct user interfaces on quicksand - there
+are no mutable objects graphs and using local mutation is discouraged
+for anythiing beyond platform specfic transient styling and
 animations. Thus every critical state of an Om Next application is a
 complete and consistent snapshot. Not only that, React's approach to
 rendering means that the data should closely correspond to the shape
