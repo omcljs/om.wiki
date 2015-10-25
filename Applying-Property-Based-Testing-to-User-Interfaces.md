@@ -255,7 +255,7 @@ test this.
 This bears repeating.
 
 > If you want to increase confidence in the
-> correctness of user interfaces code **model the user**.
+> correctness of user interface code **model the user**.
 
 Anything less than this is not testing anything of importance.
 
