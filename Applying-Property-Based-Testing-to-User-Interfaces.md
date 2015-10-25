@@ -49,7 +49,7 @@ foundations.
 
 We will see how Om Next's architecture when paired with
 [poperty based testing](https://en.wikipedia.org/wiki/QuickCheck) can
-ramatically increase our confidence in the correctness of user
+dramatically increase our confidence in the correctness of user
 interface code with minimal effort. We will use
 [test.check](https://github.com/clojure/test.check) a robust and
 feature implementation of the property based testing methodology. Even
