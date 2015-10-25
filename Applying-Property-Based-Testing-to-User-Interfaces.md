@@ -24,7 +24,7 @@ automated testing of user interfaces.
 
 In Om Next you do not construct user interfaces on quicksand - there
 are no mutable objects graphs and using local mutation is discouraged
-for anything beyond platform specfic transient styling and
+for anything beyond platform specific transient styling and
 animations. Thus every critical state of an Om Next application is a
 complete and consistent snapshot. Not only that, React's approach to
 rendering means that the data should closely correspond to the shape
@@ -236,7 +236,7 @@ transactions containing friend adds and removes.
 ### Model the User
 
 We'll focus on testing the *UI data tree*. This allows us to test the
-normalized model since the UI data tree is completly derived from it, but
+normalized model since the UI data tree is completely derived from it, but
 it also gives us confidence that the user will never see
 something unexpected. If it's not in the UI data tree it won't be
 present in a stateless view derived from it.
