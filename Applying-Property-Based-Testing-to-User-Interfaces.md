@@ -244,7 +244,7 @@ present in a stateless view derived from props.
 The other reason to focus on the *UI data tree* is that
 this is what the user actually interacts again. They click buttons,
 move mice, type keys, and gesture to generate a stream of transactions
-that transition the normalized state so that we then denormalize yet
+that transition the normalized state that we then denormalize yet
 again to present feedback to the user.
 
 The user is the unknown actor in our system and they will inevitably
