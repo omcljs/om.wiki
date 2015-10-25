@@ -82,7 +82,7 @@ We will build the state and state transition model for a simple
 application. This simple application has a few concepts: people,
 friends, and two friending operations - add and remove.
 
-Your ns form should look like the following:
+Your `ns` form should look like the following:
 
 ```clj
 (ns om-tutorial.core
