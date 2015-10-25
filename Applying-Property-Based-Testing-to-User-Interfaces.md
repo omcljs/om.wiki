@@ -3,7 +3,7 @@
 Traditional user interface development methodologies present
 incredible challenges for automated testing. Mutable object graphs
 coupled to mutable view graphs coupled to unmanaged programmatic
-mutation are a never-ending seige upon test automation. As a result it
+mutation are a never-ending siege upon test automation. As a result it
 is not uncommon that Quality Assurance (QA) teams must enumerate limited
 paths into a vast state space they cannot hope to cover. It
 should thus come as little surprise that end users encounter so many
