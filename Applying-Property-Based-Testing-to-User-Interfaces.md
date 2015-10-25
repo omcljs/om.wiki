@@ -41,7 +41,7 @@ The implications are enormous for applications that intend to leverage
 React Native - *shared* test automation can now cover the web, iOS,
 and Android.
 
-As we shall see Om Next is ready for this kind of test auomation
+As we shall see Om Next is ready for this kind of test automation
 without doing anything more than being constructed on simple, good
 foundations.
 
