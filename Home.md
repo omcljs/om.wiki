@@ -16,5 +16,6 @@
 * [[Components, Identity & Normalization]]
 * [[Queries With Unions]]
 * [[Remote Synchronization Tutorial]], HTTP Caching & Remote Integrations
+* [[Applying Property Based Testing to User Interfaces]]
 * [[DataScript Integration Tutorial]]
 * [[Documentation (om.next)]], NOT DONE
