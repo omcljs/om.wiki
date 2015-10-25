@@ -363,7 +363,7 @@ friend. Let's fix that:
       (-> state
         (update-in [:person/by-id id :friends]
           add* [:person/by-id friend])
-        (update-in [:person/by-id friend :friends]
+        (update-in [:person/by-id friend :friends] ;; FIXED
           add* [:person/by-id id]))
       state)))
 ```
@@ -396,7 +396,7 @@ Let's fix that:
     (-> state
       (update-in [:person/by-id id :friends]
         remove* [:person/by-id friend])
-      (update-in [:person/by-id friend :friends]
+      (update-in [:person/by-id friend :friends] ;; FIXED
         remove* [:person/by-id id]))))
 ```
 
