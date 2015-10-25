@@ -278,7 +278,7 @@ Here's our code to test that self friending should not be possible:
 
 If you've gone through all the previous tutorials this test should be
 obvious. We are using `test.check` to generate random transactions and we
-then want to know if anyone in the UI tree data has themselves in
+then want to know if anyone in the UI data tree has themselves in
 the friend list.
 
 Let's try the following at the REPL:
