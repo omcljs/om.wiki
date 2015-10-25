@@ -34,7 +34,7 @@ match the component tree. And because mutations are refied it is a
 simple matter to fabricate a series of mutation expressions to test
 some invariant.
 
-*This means we have something to test state transitions again without
+*This means we can confidently test UI state transitions without
 rendering at all.*
 
 The implications are enormous for applications that intend to leverage
