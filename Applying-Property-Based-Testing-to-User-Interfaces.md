@@ -42,7 +42,7 @@ React Native - *shared* test automation can now cover the web, iOS,
 and Android.
 
 As we shall see Om Next is ready for this kind of test auomation
-without doing anything more than being constructed of simple good
+without doing anything more than being constructed on simple, good
 foundations.
 
 ### Property Based Testing
