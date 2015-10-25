@@ -236,10 +236,10 @@ transactions containing friend adds and removes.
 ### Model the User
 
 We'll focus on testing the *UI data tree*. This allows us to test the
-normalized model since the UI data tree is completly dreived from it, but
+normalized model since the UI data tree is completly derived from it, but
 it also gives us confidence that the user will never see
 something unexpected. If it's not in the UI data tree it won't be
-present in a stateless view derived from props.
+present in a stateless view derived from it.
 
 The other reason to focus on the *UI data tree* is that
 this is what the user actually interacts again. They click buttons,
