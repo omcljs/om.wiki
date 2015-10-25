@@ -58,7 +58,7 @@ become immediately clear.
 
 ## Setup
 
-We assume you are now familiar with the previous tutorail setups. We
+We assume you are now familiar with the previous tutorial setups. We
 will not cover that material.
 
 However your `project.clj` should look like the following:
