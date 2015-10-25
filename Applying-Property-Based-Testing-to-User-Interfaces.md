@@ -276,10 +276,10 @@ Here's our code to test that self friending should not be possible:
         (not (some self-friended? (:people ui)))))))
 ```
 
-If you've gone through all the previous tutorial this test should be
-completely obvious. We are using `test.check` to generate random
-transactions. We then want to know where anyone in the UI data model
-has themselves in the friend list.
+If you've gone through all the previous tutorials this test should be
+obvious. We are using `test.check` to generate random transactions and we
+then want to know if anyone in the UI tree data has themselves in
+the friend list.
 
 Let's try the following at the REPL:
 
