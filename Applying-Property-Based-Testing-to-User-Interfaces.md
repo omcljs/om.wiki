@@ -35,7 +35,7 @@ simple matter to fabricate a series of mutation expressions to test
 some invariant.
 
 *This means we can confidently test UI state transitions without
-rendering at all.*
+rendering anything at all.*
 
 The implications are enormous for applications that intend to leverage
 React Native - *shared* test automation can now cover the web, iOS,
