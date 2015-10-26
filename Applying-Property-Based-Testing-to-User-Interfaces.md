@@ -134,7 +134,6 @@ normalize this information.
 (defmethod read :people
   [{:keys [state selector] :as env} key _]
   (let [st @state]
-    (println selector)
     {:value (om/denormalize selector (get st key) st)}))
 ```
 
@@ -463,7 +462,6 @@ The entire correct final source code follows:
 (defmethod read :people
   [{:keys [state selector] :as env} key _]
   (let [st @state]
-    (println selector)
     {:value (om/denormalize selector (get st key) st)}))
 
 (defmulti mutate om/dispatch)
