@@ -19,7 +19,7 @@ query. Can you identify what is problematic about this representation
 in the context of a user interface?
 
 ```clj
-(def init-date
+(def init-data
   {:list/one [{:name "John" :points 0}
               {:name "Mary" :points 0}
               {:name "Bob"  :points 0}]
