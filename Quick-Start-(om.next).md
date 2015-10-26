@@ -524,7 +524,7 @@ before and `:action` which is a thunk. Mutations should return a
 a convenience that communicates what read operations should be
 followed by a mutation. Mutations can easily change multiple aspects
 of the application (think Facebook "Add Friend"). Adding the
-option `:value` result helps users identity stale keys which should be
+option `:value` result helps users identify stale keys which should be
 re-read. The guiding principle here shares common goals with
 [HATEOAS](https://en.wikipedia.org/wiki/HATEOAS).
 
