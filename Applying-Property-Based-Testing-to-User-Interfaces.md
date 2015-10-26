@@ -135,7 +135,7 @@ normalize this information.
   [{:keys [state selector] :as env} key _]
   (let [st @state]
     (println selector)
-    {:value (om/denormalize selector (get st key) st)})
+    {:value (om/denormalize selector (get st key) st)}))
 ```
 
 We use a new helper, `om.next/denormalize` to avoid having to manually
