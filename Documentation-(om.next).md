@@ -115,7 +115,7 @@ A protocol for identity resolution. This protocol is used to solve two
 problems. First, in the case where initial state or state novelty is
 supplied in a denormalized form. Second, when making an association
 from a logical entity to multiple component instances. The first case
-simplifies the problem of updating data while the later simplifies
+simplifies the problem of updating data while the latter simplifies
 keeping multiple views of the same data in sync.
 
 ### IQuery
