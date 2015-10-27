@@ -193,7 +193,7 @@ Edit `src/om_tutorial/core.cljs` to look like the following:
 
 (def hello (om/factory HelloWorld))
 
-(js/React.render (hello) (gdom/getElement "app"))
+(js/ReactDOM.render (hello) (gdom/getElement "app"))
 ```
 
 Try modifying the `"Hello, world!"` string and saving the file. You
