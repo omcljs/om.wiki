@@ -56,8 +56,6 @@
 
 # om.dom
 
-## Query Expressions
-
 ### node
 
 ```clj
@@ -80,6 +78,8 @@ Equivalent to [`React.renderComponentToString`](http://facebook.github.io/react/
 ```
 
 # om.next
+
+## Query Expressions
 
 ### defui
 
