@@ -335,7 +335,28 @@ that matches.
 
 A development time helper. Given a class return a matching component.
 
-### merge!
+### normalize
+
+```clj
+(om.next/normalize SomeComponent some-data)
+```
+
+Given a component (or query expression) and some data, normalize the
+data according to the query. All joins will be replaced with links
+using the query expression.
+
+Can pass optional third argument to merge the normalized tables back
+into the result. Otherwise must be accessed via `meta` on the result.
+
+### denormalize
+
+```clj
+(om.next/denormalize query some-data)
+```
+
+Given a query expression and normalized data, denormalize it. This is
+useful in parse in order to avoid manually joining in nested
+relationships.
 
 ### reconciler
 
@@ -351,6 +372,9 @@ configuration can be a map with the following keys:
 * `:state` - the application state. If not an atom the reconciler will
 normalize the data with the query supplied by the root component.
 * `:parser` - a parser
+* `:normalize` - whether to normalize the data provided by the
+  user. If reconciler is given `IAtom` for `:state` this defaults to
+  `false`.
 * `:remotes` - a vector logical remotes present in the system. Remotes
   are simply user specified keywords.
 * `:send` - a function of two arguments. The first argument will be a
