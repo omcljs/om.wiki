@@ -4,8 +4,9 @@
 
 #### om.next
 
-* **Query Expressions**
+* **Macros**
   * [defui](#defui)
+* **Query & Identity**
   * [Ident](#Ident)
   * [IQuery](#IQuery)
   * [IQueryParams](#IQueryParams)
@@ -79,7 +80,7 @@ Equivalent to [`React.renderComponentToString`](http://facebook.github.io/react/
 
 # om.next
 
-## Query Expressions
+## Macros
 
 ### defui
 
@@ -98,6 +99,8 @@ inherits from `React.Component`. `defui` is like `deftype` but there
 is no support for defining fields. In addition there is special
 handling of the "static" protocols `om.next/Ident`, `om.next/IQuery`
 and `om.next/IQueryParams`. The React component specs and lifecycle methods are available at the [react docs](https://facebook.github.io/react/docs/component-specs.html). 
+
+## Query & Identity
 
 ### Ident
 
