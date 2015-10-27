@@ -26,8 +26,6 @@
 * [mounted?](#mounted?)
 * [react-ref](#react-ref)
 * [subquery](#subquery)
-* [add-root!](#add-root!)
-* [remove-root!](#remove-root!)
 * [transact!](#transact!)
 * [parser](#parser)
 * [dispatch](#dispatch)
@@ -39,6 +37,8 @@
 * [denormalize](#denormalize)
 * [reconciler](#reconciler)
 * [reconciler?](#reconciler?)
+* [add-root!](#add-root!)a
+* [remove-root!](#remove-root!)
 * [merge!](#merge!)
 * [app-state](#app-state)
 * [from-history](#from-history)
@@ -187,10 +187,6 @@ Returns the React `key`.
 Returns the component constructor. Works even if the component has not
 been mounted.
 
-### shared
-
-### instrument
-
 ### props
 
 ```clj
@@ -253,24 +249,26 @@ Mutate the query params of a component. Schedules the component for re-render.
 
 Returns true if the component is mounted.
 
-### add-root!
+### react-ref
 
 ```clj
-(om.next/add-root! reconciler
-  MyRootComponent (goog.dom/getElement "app"))
+(om.next/react-ref some-component :foo/widget)
 ```
 
-Add a DOM root for the reconciler to control. The first argument is a
-reconciler, the second a root component, and the last, a DOM node target.
+Return a component associated with the supplied name - can be a
+keyword or string.
 
-### remove-root!
+### subquery
 
 ```clj
-(om.next/remove-root! reconciler (goog.dom/getElement "app"))
+(om.next/subquery x subquery-ref subquery-class)
 ```
 
-Given a reconciler and DOM target node, remove the DOM target from the
-reconciler's control.
+Once a component has mounted it may wish to use a instantiated child
+as the source of the subquery. `subquery` will return the query
+provided by the component associated with `subquery-ref` when
+mounted. Otherwise it will fallback on the query provided statically
+by `subquery-class`.
 
 ### transact!
 
@@ -293,11 +291,11 @@ Construct a parser from the supplied configuration map. The map should
 only have two keys:
 
 * `:read` - a function of three arguments `[env key params]` that
-  should return a valid parse result map. This map should only contain
-  `:value`, `:remote` or both. If `:value` is supplied it will be used to
-  rewrite a value in the resulting tree. If `:remote` is supplied it will
-  be used to determine the remote query when running the parser in
-  remote mode.
+  should return a valid parse result map. This map can contain a
+  `:value` entry along with remote entries. If `:value` is supplied it
+  will be used to rewrite a value in the resulting tree. If remote
+  query entries must be query expression AST fragments that correspond
+  to the `:remotes` specified to the reconciler.
 * `:mutate` - a function of three arguments `[env key params]` that
   should return a valid parse mutation result map. This map should
   only contain the keys valid for `:read` functions in addition to
@@ -397,6 +395,25 @@ normalize the data with the query supplied by the root component.
 ```
 
 Returns true if the argument is a reconciler instance, false otherwise.
+
+### add-root!
+
+```clj
+(om.next/add-root! reconciler
+  MyRootComponent (goog.dom/getElement "app"))
+```
+
+Add a DOM root for the reconciler to control. The first argument is a
+reconciler, the second a root component, and the last, a DOM node target.
+
+### remove-root!
+
+```clj
+(om.next/remove-root! reconciler (goog.dom/getElement "app"))
+```
+
+Given a reconciler and DOM target node, remove the DOM target from the
+reconciler's control.
 
 ### merge!
 
