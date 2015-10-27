@@ -28,7 +28,7 @@
   * [mounted?](#mounted?)
   * [react-ref](#react-ref)
   * [subquery](#subquery)
-* **Parsing & Mutation*8
+* **Parsing & Mutation**
   * [parser](#parser)
   * [dispatch](#dispatch)
   * [transact!](#transact!)
@@ -43,7 +43,7 @@
 * **Reconciler**
   * [reconciler](#reconciler)
   * [reconciler?](#reconciler?)
-  * [add-root!](#add-root!)a
+  * [add-root!](#add-root!)
   * [remove-root!](#remove-root!)
   * [merge!](#merge!)
   * [app-state](#app-state)
