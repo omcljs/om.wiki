@@ -48,7 +48,7 @@
 * [node](#node)
 * [render-to-str](#render-to-str)
 
-# om.dmo
+# om.dom
 
 ### node
 
