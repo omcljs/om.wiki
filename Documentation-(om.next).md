@@ -56,6 +56,8 @@
 
 # om.dom
 
+## Query Expressions
+
 ### node
 
 ```clj
@@ -155,6 +157,12 @@ match query variables present in the query.
 ```
 
 Returns the bound query for the component.
+
+### get-bound-query
+
+### get-params
+
+## Components
 
 ### factory
 
@@ -276,16 +284,7 @@ provided by the component associated with `subquery-ref` when
 mounted. Otherwise it will fallback on the query provided statically
 by `subquery-class`.
 
-### transact!
-
-```clj
-(om.next/transact! some-component
-  `[(todo/update `{:title "Get Milk!"})])
-```
-
-Transition the application state. `transact!` only takes two
-arguments, the component and a **query expression** that includes
-mutation.
+## Parsing & Mutations
 
 ### parser
 
@@ -313,6 +312,21 @@ be the `env` map. The second argument should be the **query
 expression**. The final optional argument sets the parse mode to
 remote, defaults to `false`.
 
+### dispatch
+
+### transact!
+
+```clj
+(om.next/transact! some-component
+  `[(todo/update `{:title "Get Milk!"})])
+```
+
+Transition the application state. `transact!` only takes two
+arguments, the component and a **query expression** that includes
+mutation.
+
+## Indexing
+
 ### ref->components
 
 ```clj
@@ -339,6 +353,8 @@ that matches.
 
 A development time helper. Given a class return a matching component.
 
+## Normalization / Denormalization
+
 ### normalize
 
 ```clj
@@ -361,6 +377,8 @@ into the result. Otherwise must be accessed via `meta` on the result.
 Given a query expression and normalized data, denormalize it. This is
 useful in parse in order to avoid manually joining in nested
 relationships.
+
+## Reconciler
 
 ### reconciler
 
