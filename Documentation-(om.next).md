@@ -351,6 +351,20 @@ configuration can be a map with the following keys:
 * `:state` - the application state. If not an atom the reconciler will
 normalize the data with the query supplied by the root component.
 * `:parser` - a parser
+* `:remotes` - a vector logical remotes present in the system. Remotes
+  are simply user specified keywords.
+* `:send` - a function of two arguments. The first argument will be a
+  map of remotes and the pending message to be sent. The second
+  argument is a callback that can be invoked as many times as
+  necessary with the results from the various remotes. It's up to the
+  user to specify the remote resolution order and whether data will be
+  loaded piecemeal or all at once.
+* `:root-render` - the root render function. Defaults to
+  `ReactDOM.render`. Can be switched out according to context, i.e. React
+  Native.
+* `:root-unmount` - the root unmount function. Defaults to
+  `ReactDOM.unmountComponentAtNode`. Can be switched out according to
+  context, i.e. React Native.
 
 ### reconciler?
 
@@ -359,6 +373,25 @@ normalize the data with the query supplied by the root component.
 ```
 
 Returns true if the argument is a reconciler instance, false otherwise.
+
+### merge!
+
+```clj
+(om.next/merge! reconciler novelty)
+```
+
+Merge in novelty into the reconciler. The novelty should be in the
+correct shape (normalized or denormalized) depending the reconciler
+configuration. Affected component will be queued for re-render.
+
+### app-state
+
+```clj
+(om.next/app-state reconciler)
+```
+
+Return a reference to the atom managed by the reconciler. Useful when
+reconciler state was initialized with plain data.
 
 ### from-history
 
