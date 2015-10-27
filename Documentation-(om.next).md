@@ -4,7 +4,7 @@
 
 #### om.next
 
-* Query Expressions
+* **Query Expressions**
   * [defui](#defui)
   * [Ident](#Ident)
   * [IQuery](#IQuery)
@@ -12,7 +12,7 @@
   * [get-query](#get-query)
   * [get-bound-query](#get-unbound-query)
   * [get-params](#get-params)
-* Components
+* **Components**
   * [factory](#factory)
   * [component?](#component?)
   * [react-key](#react-key)
@@ -28,19 +28,19 @@
   * [mounted?](#mounted?)
   * [react-ref](#react-ref)
   * [subquery](#subquery)
-* Parsing & Mutation
+* **Parsing & Mutation*8
   * [parser](#parser)
   * [dispatch](#dispatch)
   * [transact!](#transact!)
-* Indexing
+* **Indexing**
   * [ref->components](#ref->components)
   * [class->any](#class->any)
   * [ref->any](#ref->any)
   * [class->any](#class->any)
-* Normalization / Denormalization
+* **Normalization / Denormalization**
   * [normalize](#normalize)
   * [denormalize](#denormalize)
-* Reconciler
+* **Reconciler**
   * [reconciler](#reconciler)
   * [reconciler?](#reconciler?)
   * [add-root!](#add-root!)a
