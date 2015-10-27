@@ -9,34 +9,69 @@
 * [IQuery](#IQuery)
 * [IQueryParams](#IQueryParams)
 * [get-query](#get-query)
+* [get-bound-query](#get-unbound-query)
+* [get-params](#get-params)
 * [factory](#factory)
 * [component?](#component?)
 * [react-key](#react-key)
 * [react-type](#react-type)
 * [props](#props)
+* [get-ident](#get-ident)
 * [set-state!](#set-state!)
+* [update-state!](#update-state!)
 * [get-state](#get-state)
 * [get-rendered-state](#get-rendered-state)
 * [set-query!](#set-query!)
 * [set-params!](#set-params!)
 * [mounted?](#mounted?)
-* [dom-node](#dom-node)
+* [react-ref](#react-ref)
+* [subquery](#subquery)
 * [add-root!](#add-root!)
 * [remove-root!](#remove-root!)
 * [transact!](#transact!)
 * [parser](#parser)
+* [dispatch](#dispatch)
 * [ref->components](#ref->components)
 * [class->any](#class->any)
 * [ref->any](#ref->any)
 * [class->any](#class->any)
+* [normalize](#normalize)
+* [denormalize](#denormalize)
 * [reconciler](#reconciler)
 * [reconciler?](#reconciler?)
+* [merge!](#merge!)
+* [app-state](#app-state)
 * [from-history](#from-history)
 
 #### om.dom
 
-* [Props](#props)
+* [node](#node)
 * [render-to-str](#render-to-str)
+
+# om.dmo
+
+### node
+
+```clj
+(om.next/dom-node some-component)
+```
+
+Return the DOM node associated with a component.
+
+### render-to-str
+
+```clj
+(defn render-to-str [c]
+  ...)
+```
+
+Equivalent to [`React.renderComponentToString`](http://facebook.github.io/react/docs/top-level-api.html#react.rendercomponenttostring). For example:
+
+```clj
+(dom/render-to-str (om/build some-widget data))
+```
+
+# om.next
 
 ### defui
 
@@ -217,14 +252,6 @@ Mutate the query params of a component. Schedules the component for re-render.
 ```
 
 Returns true if the component is mounted.
-
-### dom-node
-
-```clj
-(om.next/dom-node some-component)
-```
-
-Return the DOM node associated with a component.
 
 ### add-root!
 
