@@ -1,6 +1,6 @@
-#### Table of Contents
-
 > WARNING: This page documents alpha software.
+
+### Table of Contents
 
 #### om.next
 
