@@ -317,6 +317,15 @@ remote, defaults to `false`.
 
 ### dispatch
 
+A helper function for writing `read` and `mutate` multimethods that
+dispatch on `key`.
+
+```clj
+(defmethod mutate om/dispatch)
+
+(defmethod mutate `do/something ...)
+```
+
 ### transact!
 
 ```clj
@@ -324,9 +333,9 @@ remote, defaults to `false`.
   `[(todo/update `{:title "Get Milk!"})])
 ```
 
-Transition the application state. `transact!` only takes two
-arguments, the component and a **query expression** that includes
-mutation.
+Transition the application state. `transact!` takes two arguments.
+The first argument may be either a component instance or a reconciler.
+The second argument is a **query expression** that includes mutation.
 
 ## Indexing
 
