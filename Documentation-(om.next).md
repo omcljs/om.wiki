@@ -301,14 +301,16 @@ only have two keys:
 * `:read` - a function of three arguments `[env key params]` that
   should return a valid parse result map. This map can contain a
   `:value` entry along with remote entries. If `:value` is supplied it
-  will be used to rewrite a value in the resulting tree. If remote
+  will be used to rewrite a value in the resulting tree. Remote
   query entries must be query expression AST fragments that correspond
   to the `:remotes` specified to the reconciler.
 * `:mutate` - a function of three arguments `[env key params]` that
   should return a valid parse mutation result map. This map should
-  only contain the keys valid for `:read` functions in addition to
-  an `:action` key. This should be a function of zero arguments that
-  applies the requested mutation.
+  contain a `:value` and an `:action` entry. `:value` is an optional
+  hint at keys affected by the mutation; it has no effect on rerendering
+  and should only contain keys valid for `:read` functions. The value
+  of `:action` should be a function of zero arguments that applies the
+  requested mutation.
 
 Returns a function of up to three arguments. The first argument should
 be the `env` map. The second argument should be the **query
