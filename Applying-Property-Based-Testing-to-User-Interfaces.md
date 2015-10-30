@@ -72,7 +72,7 @@ However your `project.clj` should look like the following:
   :dependencies [[org.clojure/clojure "1.7.0"]
                  [org.clojure/clojurescript "1.7.145"]
                  [org.clojure/test.check "0.8.2"]
-                 [org.omcljs/om "1.0.0-alpha9"]
+                 [org.omcljs/om "1.0.0-alpha13"]
                  [figwheel-sidecar "0.4.0" :scope "provided"]])
 ```
 
