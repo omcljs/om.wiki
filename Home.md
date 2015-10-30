@@ -19,3 +19,5 @@
 * [[Applying Property Based Testing to User Interfaces]]
 * [[DataScript Integration Tutorial]]
 * [[Documentation (om.next)]]
+* Design Pages
+  * [[Path Optimization]]
