@@ -38,7 +38,7 @@
   * [class->any](#class-any)
   * [ref->any](#ref-any)
   * [class->any](#class-any)
-* **Normalization / Denormalization**
+* **Normalization / Denormalization (Default Database)**
   * [tree->db](#tree-db)
   * [db->tree](#db-tree)
 * **Reconciler**
@@ -368,6 +368,11 @@ that matches.
 A development time helper. Given a class return a matching component.
 
 ## Normalization / Denormalization (Default Database)
+
+The following operations are only needed if you intend to leverage the
+default database format. If you are using a custom client side
+in-memory database like DataScript, the following operations are
+unnecesary.
 
 ### tree->db
 
