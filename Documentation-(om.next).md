@@ -19,6 +19,8 @@
   * [react-key](#react-key)
   * [react-type](#react-type)
   * [props](#props)
+  * [computed](#computed)
+  * [get-computed](#get-computed)
   * [get-ident](#get-ident)
   * [set-state!](#set-state)
   * [update-state!](#update-state)
@@ -216,6 +218,31 @@ been mounted.
 ```
 
 Get the immutable props for an Om component.
+
+### computed
+
+```clj
+(some-widget
+  (om/computed props
+    {:delete (fn [e] ...)
+     :update (fn [e] ...)}))
+```
+
+Add computed information to props. Useful for passing down computed
+information like event handling callbacks and client only (non-remote)
+state. The first argument should be props, the second argument a map.
+
+### get-computed
+
+```clj
+(let [{:keys [delete update]} (om/get-computed this)]
+  ...)
+```
+
+Return the computed properties on props. The first argument can be
+props or a component. The second argument an be a keyword or
+sequential collection of keys for deeply accessing the computed
+properties.
 
 ### set-state!
 
