@@ -39,8 +39,8 @@
   * [ref->any](#ref-any)
   * [class->any](#class-any)
 * **Normalization / Denormalization**
-  * [normalize](#normalize)
-  * [denormalize](#denormalize)
+  * [tree->db](#tree-db)
+  * [db->tree](#db-tree)
 * **Reconciler**
   * [reconciler](#reconciler)
   * [reconciler?](#reconciler-2)
@@ -367,30 +367,34 @@ that matches.
 
 A development time helper. Given a class return a matching component.
 
-## Normalization / Denormalization
+## Normalization / Denormalization (Default Database)
 
-### normalize
+### tree->db
 
 ```clj
-(om.next/normalize SomeComponent some-data)
+(om.next/tree->db SomeComponent some-data)
 ```
 
 Given a component (or query expression) and some data, normalize the
-data according to the query. All joins will be replaced with links
-using the query expression.
+data into the default databaes format according to the query. All
+nodes that can be mapped via Ident implementations will be replaced
+with the ident as link. The original node data will be merged into
+tables indexed by ident.
 
-Can pass optional third argument to merge the normalized tables back
+Can pass optional third argument to merge the ident indexed tables back
 into the result. Otherwise must be accessed via `meta` on the result.
 
-### denormalize
+### db->tree
 
 ```clj
-(om.next/denormalize query some-data)
+(om.next/db->tree query some-data app-state-db)
 ```
 
-Given a query expression and normalized data, denormalize it. This is
-useful in parse in order to avoid manually joining in nested
-relationships.
+Given a query expression, some data in the default database format,
+some application state data in the default database format,
+denormalize it. This will replace all ident link nodes with their
+actual data recursively. This is useful in parse in order to avoid
+manually joining in nested relationships.
 
 ## Reconciler
 

@@ -134,10 +134,10 @@ normalize this information.
 (defmethod read :people
   [{:keys [state selector] :as env} key _]
   (let [st @state]
-    {:value (om/denormalize selector (get st key) st)}))
+    {:value (om/db->tree selector (get st key) st)}))
 ```
 
-We use a new helper, `om.next/denormalize` to avoid having to manually
+We use a new helper, `om.next/db->tree` to avoid having to manually
 join in references.
 
 Let's define our mutations. First let's do `friend/add`:
@@ -186,7 +186,7 @@ We now define some useful top levels:
 
 ```clj
 (def app-state
-  (atom (om/normalize People init-data true)))
+  (atom (om/tree->db People init-data true)))
 
 (def parser (om/parser {:read read :mutate mutate}))
 ```
@@ -269,7 +269,7 @@ Here's our code to test that self friending should not be possible:
 (defn prop-no-self-friending []
   (prop/for-all [tx gen-tx-add-remove]
     (let [parser (om/parser {:read read :mutate mutate})
-          state  (atom (om/normalize People init-data true))]
+          state  (atom (om/tree->db People init-data true))]
       (parser {:state state} tx)
       (let [ui (parser {:state state} (om/get-query People))]
         (not (some self-friended? (:people ui)))))))
@@ -328,7 +328,7 @@ A.
 (defn prop-friend-consistency []
   (prop/for-all [tx gen-tx-add-remove]
     (let [parser (om/parser {:read read :mutate mutate})
-          state  (atom (om/normalize People init-data true))]
+          state  (atom (om/tree->db People init-data true))]
       (parser {:state state} tx)
       (let [ui (parser {:state state} (om/get-query People))]
         (friends-consistent? (:people ui))))))
@@ -462,7 +462,7 @@ The entire correct final source code follows:
 (defmethod read :people
   [{:keys [state selector] :as env} key _]
   (let [st @state]
-    {:value (om/denormalize selector (get st key) st)}))
+    {:value (om/db->tree selector (get st key) st)}))
 
 (defmulti mutate om/dispatch)
 
@@ -500,7 +500,7 @@ The entire correct final source code follows:
   {:action (fn [] (swap! state remove-friend id friend))})
 
 (def app-state
-  (atom (om/normalize People init-data true)))
+  (atom (om/tree->db People init-data true)))
 
 (def parser (om/parser {:read read :mutate mutate}))
 
@@ -520,7 +520,7 @@ The entire correct final source code follows:
 (defn prop-no-self-friending []
   (prop/for-all [tx gen-tx-add-remove]
     (let [parser (om/parser {:read read :mutate mutate})
-          state  (atom (om/normalize People init-data true))]
+          state  (atom (om/tree->db People init-data true))]
       (parser {:state state} tx)
       (let [ui (parser {:state state} (om/get-query People))]
         (not (some self-friended? (:people ui)))))))
@@ -535,7 +535,7 @@ The entire correct final source code follows:
 (defn prop-friend-consistency []
   (prop/for-all [tx gen-tx-add-remove]
     (let [parser (om/parser {:read read :mutate mutate})
-          state  (atom (om/normalize People init-data true))]
+          state  (atom (om/tree->db People init-data true))]
       (parser {:state state} tx)
       (let [ui (parser {:state state} (om/get-query People))]
         (friends-consistent? (:people ui))))))

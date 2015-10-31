@@ -372,7 +372,7 @@ try the following at the Figwheel REPL:
 ```clj
 (in-ns 'om-tutorial.core)
 (require '[cljs.pprint :as pp])
-(def norm-data (om/normalize RootView init-data true))
+(def norm-data (om/tree->db RootView init-data true))
 (pp/pprint norm-data)
 ```
 

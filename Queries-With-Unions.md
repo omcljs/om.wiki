@@ -141,7 +141,7 @@ Before we do that let's verify that we can normalize the data.
 At the REPL try the following:
 
 ```clj
-(om/normalize Dashboard init-data true)
+(om/tree->db Dashboard init-data true)
 ```
 
 You should see the following data printed back out:
