@@ -372,7 +372,7 @@ A development time helper. Given a class return a matching component.
 The following operations are only needed if you intend to leverage the
 default database format. If you are using a custom client side
 in-memory database like DataScript, the following operations are
-unnecesary.
+unnecessary.
 
 ### tree->db
 
