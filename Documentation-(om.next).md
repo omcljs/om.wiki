@@ -2,6 +2,11 @@
 
 ### Table of Contents
 
+#### om.dom
+
+* [node](#node)
+* [render-to-str](#render-to-str)
+
 #### om.next
 
 * **Macros**
@@ -51,11 +56,6 @@
   * [merge!](#merge)
   * [app-state](#app-state)
   * [from-history](#from-history)
-
-#### om.dom
-
-* [node](#node)
-* [render-to-str](#render-to-str)
 
 # om.dom
 
