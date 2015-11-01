@@ -16,7 +16,7 @@
   * [IQuery](#iquery)
   * [IQueryParams](#iqueryparams)
   * [get-query](#get-query)
-  * [get-bound-query](#get-unbound-query)
+  * [get-unbound-query](#get-unbound-query)
   * [get-params](#get-params)
 * **Components**
   * [factory](#factory)
@@ -163,7 +163,7 @@ match query variables present in the query.
 
 Returns the bound query for the component.
 
-### get-bound-query
+### get-unbound-query
 
 ### get-params
 
