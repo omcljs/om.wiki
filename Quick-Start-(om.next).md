@@ -712,7 +712,7 @@ Change `src/om_tutorial/core.cljs` to look like the following:
   (render [this]
     (let [{:keys [app/title animals/list]} (om/props this)]
       (dom/div nil
-        (dom/title nil title)
+        (dom/h2 nil title)
         (apply dom/ul nil
           (map
             (fn [[i name]]
