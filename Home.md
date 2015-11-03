@@ -21,3 +21,5 @@
 * [[Documentation (om.next)]]
 * Design Pages
   * [[Path Optimization]]
+
+### Community Resources
