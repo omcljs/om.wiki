@@ -21,4 +21,3 @@
 * [[Documentation (om.next)]]
 * Design Pages
   * [[Path Optimization]]
-* [[Samples]]
