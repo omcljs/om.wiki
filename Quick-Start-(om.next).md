@@ -256,7 +256,7 @@ file to look like the following:
 
 (def hello (om/factory HelloWorld))
 
-(js/React.render
+(js/ReactDOM.render
   (hello {:title "Hello, world!"})
   (gdom/getElement "app"))
 ```
@@ -280,7 +280,7 @@ For example we can change our code to the following:
 
 (def hello (om/factory HelloWorld))
 
-(js/React.render
+(js/ReactDOM.render
   ;; CHANGED
   (apply dom/div nil
     (map #(hello {:title (str "Hello " %)})
@@ -345,7 +345,7 @@ button will increase the count in the global atom. This triggers the
 reconciler to re-render the root.
 
 > **Note**: `om.next/add-root!` takes a reconciler, a root class and a DOM
-> element. Unlike `React.render` we do not instantiate the
+> element. Unlike `ReactDOM.render` we do not instantiate the
 > component. The reconciler will do this on our behalf as it may
 > need to request data from an endpoint first.
 
