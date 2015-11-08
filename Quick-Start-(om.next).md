@@ -512,7 +512,7 @@ the following into your Figwheel REPL:
 (defn mutate
   [{:keys [state] :as env} key params]
   (if (= 'increment key)
-    {:value [:count]
+    {:value {:keys [:count]}
      :action #(swap! state update-in [:count] inc)}
     {:value :not-found}))
 ```
@@ -520,11 +520,12 @@ the following into your Figwheel REPL:
 We first check that the key is a mutation that we actually
 implement. If it is we return a map containing two keys, `:value` as
 before and `:action` which is a thunk. Mutations should return a
-**query expression** for the `:value`. This query expression is
-a convenience that communicates what read operations should be
-followed by a mutation. Mutations can easily change multiple aspects
-of the application (think Facebook "Add Friend"). Adding the
-option `:value` result helps users identify stale keys which should be
+map for `:value`. This map can contain two keys - `:keys` and/or
+`:tempids`. The `:keys` vector is a convenience that communicates what
+read operations should be followed by a mutation. `:tempids` will be
+discussed later. Mutations can easily change multiple aspects of the
+application (think Facebook "Add Friend"). Adding `:value` with a
+`:keys` vector helps users identify stale keys which should be
 re-read. The guiding principle here shares common goals with
 [HATEOAS](https://en.wikipedia.org/wiki/HATEOAS).
 
@@ -562,7 +563,7 @@ Change `src/om_tutorial/core.cljs` to the following:
 
 (defn mutate [{:keys [state] :as env} key params]
   (if (= 'increment key)
-    {:value [:count]
+    {:value {:keys [:count]}
      :action #(swap! state update-in [:count] inc)}
     {:value :not-found}))
 
