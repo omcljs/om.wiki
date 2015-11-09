@@ -374,8 +374,9 @@ The second argument is a **query expression** that includes mutation.
 (om.next/ref->components reconciler [todo/by-id 0])
 ```
 
-A development time helper. Given an Om ref return all the components
-that match.
+A development time helper. Given a reference return all the components
+that match. The reference can be a keyword or an ident. If keyword
+will return all components with the given property.
 
 ### ref->any
 
@@ -383,8 +384,9 @@ that match.
 (om.next/ref->any reconciler [todo/by-id 0])
 ```
 
-A development time helper. Given an Om ref return the first component
-that matches.
+A development time helper. Given a reference return the first component
+that matches. The reference can be a keyword or an ident. If keyword
+will return any component with the given property.
 
 ### class->any
 
