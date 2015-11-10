@@ -21,8 +21,6 @@
 * [[Temporary Identity]]
 * [[DataScript Integration Tutorial]]
 * [[Documentation (om.next)]]
-* Design Pages
-  * [[Path Optimization]]
 
 ### Community Resources
 * [Overview of Om Next](https://github.com/awkay/om/wiki/Om-Next-Overview)
