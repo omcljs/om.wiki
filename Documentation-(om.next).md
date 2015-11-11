@@ -62,7 +62,7 @@
 ### node
 
 ```clj
-(om.next/dom-node some-component)
+(dom/node some-component)
 ```
 
 Return the DOM node associated with a component.
