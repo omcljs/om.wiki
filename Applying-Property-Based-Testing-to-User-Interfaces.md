@@ -70,9 +70,9 @@ However your `project.clj` should look like the following:
   :license {:name "Eclipse Public License"
             :url "http://www.eclipse.org/legal/epl-v10.html"}
   :dependencies [[org.clojure/clojure "1.7.0"]
-                 [org.clojure/clojurescript "1.7.145"]
+                 [org.clojure/clojurescript "1.7.170"]
                  [org.clojure/test.check "0.8.2"]
-                 [org.omcljs/om "1.0.0-alpha14"]
+                 [org.omcljs/om "1.0.0-alpha20"]
                  [figwheel-sidecar "0.4.0" :scope "provided"]])
 ```
 
@@ -132,9 +132,9 @@ normalize this information.
 (defmulti read om/dispatch)
 
 (defmethod read :people
-  [{:keys [state selector] :as env} key _]
+  [{:keys [state query] :as env} key _]
   (let [st @state]
-    {:value (om/db->tree selector (get st key) st)}))
+    {:value (om/db->tree query (get st key) st)}))
 ```
 
 We use a new helper, `om.next/db->tree` to avoid having to manually
@@ -460,9 +460,9 @@ The entire correct final source code follows:
 (defmulti read om/dispatch)
 
 (defmethod read :people
-  [{:keys [state selector] :as env} key _]
+  [{:keys [state query] :as env} key _]
   (let [st @state]
-    {:value (om/db->tree selector (get st key) st)}))
+    {:value (om/db->tree query (get st key) st)}))
 
 (defmulti mutate om/dispatch)
 
