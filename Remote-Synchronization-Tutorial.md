@@ -38,8 +38,8 @@ should look like the following:
 (defproject om-tutorial "0.1.0-SNAPSHOT"
   :description "My first Om program!"
   :dependencies [[org.clojure/clojure "1.7.0"]
-                 [org.clojure/clojurescript "1.7.145"]
-                 [org.omcljs/om "1.0.0-alpha9"]
+                 [org.clojure/clojurescript "1.7.170"]
+                 [org.omcljs/om "1.0.0-alpha20"]
                  [com.cognitect/transit-cljs "0.8.225"]
                  [figwheel-sidecar "0.4.0" :scope "provided"]])
 ```
@@ -176,11 +176,11 @@ we'll use the `:static` portion to compute a specific URL.
   [{:keys [state ast]} k _]
   (let [st @state]
     {:value   (into [] (map #(get-in st %)) (get st k))
-     :dynamic (update-in ast [:sel]
+     :dynamic (update-in ast [:query]
                 #(->> (for [[k _] %]
                         [k [:favorites]])
                   (into {})))
-     :static  (update-in ast [:sel]
+     :static  (update-in ast [:query]
                 #(->> (for [[k v] %]
                         [k (into [] (remove #{:favorites}) v)])
                   (into {})))}))
@@ -208,8 +208,8 @@ Let's see this in action at the REPL:
 
 The result should be familiar except we're missing the `:favorites`
 key. If you examine the `:static` key in the read function above it
-should now be clear what's going on. We're changing each selector in the
-union query.
+should now be clear what's going on. We're changing each query
+expression in the union query.
 
 Try the following:
 
