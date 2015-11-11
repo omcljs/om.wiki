@@ -35,8 +35,8 @@ Make it look like the following:
 (defproject om-datascript "0.1.0-SNAPSHOT"
   :description "My first Om program!"
   :dependencies [[org.clojure/clojure "1.7.0"]
-                 [org.clojure/clojurescript "1.7.145"]
-                 [org.omcljs/om "1.0.0-alpha14"]
+                 [org.clojure/clojurescript "1.7.170"]
+                 [org.omcljs/om "1.0.0-alpha20"]
                  [datascript "0.13.1"]
                  [figwheel-sidecar "0.4.0" :scope "provided"]])
 ```
@@ -181,11 +181,11 @@ Make `src/om_datascript/core.cljs` look like the following:
 (defmulti read om/dispatch)
 
 (defmethod read :app/counter
-  [{:keys [state selector]} _ _]
+  [{:keys [state query]} _ _]
   {:value (d/q '[:find [(pull ?e ?selector) ...]
                  :in $ ?selector
                  :where [?e :app/title]]
-            (d/db state) selector)})
+            (d/db state) query)})
 
 (defmulti mutate om/dispatch)
 
