@@ -28,3 +28,4 @@
 * [Kanban Demo](https://github.com/Jannis/om-next-kanban-demo)
 * [Orly](https://github.com/drcode/orly)
 * [Starter (with simple remote)](https://github.com/jdubie/om-next-starter)
+* [Copaste] (https://github.com/Jannis/copaste)
