@@ -5,7 +5,7 @@ remote key.
 
 ```clj
 (defmethod my-mutate 'change/it!
-  [{:keys [state]} _ _]
+  [{:keys [state]} key params]
   {:remote true
    :action
    (fn []
