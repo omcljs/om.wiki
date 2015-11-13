@@ -19,6 +19,7 @@
 * [[Applying Property Based Testing to User Interfaces]]
 * [[Recursive Queries]]
 * [[Temporary Identity]]
+* [[Server Streaming]]
 * [[DataScript Integration Tutorial]]
 * [[Documentation (om.next)]]
 * [[Om Next FAQ]]
