@@ -19,7 +19,7 @@ Write some conditional logic in your read function.
 ```clj
 (defmethod my-read :delayed/key
   [{:keys [state]} k _]
-  (let [[k v :as e] (find st k)]
+  (let [[k v :as e] (find @state k)]
     (when-not (nil? e)
       (if (= v :loading)
         {:remote true}
