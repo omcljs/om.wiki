@@ -36,8 +36,8 @@ Provide a function to the `:send` key of the reconciler's parameter map (along w
     (.send XhrIo url
       (fn [e]
         (this-as this
-          (cb (t/read (t/reader :json) (.getResponseText this)))))
-      "POST" (t/write (t/writer :json) remote)
+          (cb (transit/read (om/reader) (.getResponseText this)))))
+      "POST" (transit/write (om/writer) remote)
       #js {"Content-Type" "application/transit+json"})))
 ```
 
