@@ -23,7 +23,7 @@ Write some conditional logic in your read function.
     (when-not (nil? e)
       (if (= v :loading)
         {:remote true}
-        v))))
+        {:value v}))))
 ```
 
 ### How do I communicate with the server?
