@@ -192,7 +192,7 @@ we'll use the `:static` portion to compute a specific URL.
 
 (def p (om/parser {:read read}))
 (def w (t/writer :json))
-(def app-state (atom (om/normalize Dashboard init-data true)))
+(def app-state (atom (om/tree->db Dashboard init-data true)))
 ```
 
 Notice that all read (and mutation) functions receive a simple AST
