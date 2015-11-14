@@ -461,7 +461,6 @@ top namespace form to the following, restart `lein figwheel`, and refresh your b
   (:require [om.core :as om :include-macros true]
             [om.dom :as dom :include-macros true]
             [cljs.core.async :refer [put! chan <!]]
-            [clojure.data :as data]
             [clojure.string :as string]))
 ```
 
