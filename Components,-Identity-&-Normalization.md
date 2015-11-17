@@ -366,7 +366,7 @@ identifier. This identifier will be used for normalization (to dedupe)
 as well as to identify which mounted components depend on the same
 data and therefore should change together.
 
-In anycase this is all we need to do to view a normalized version of our data,
+In any case, this is all we need to do to view a normalized version of our data,
 try the following at the Figwheel REPL:
 
 ```clj
