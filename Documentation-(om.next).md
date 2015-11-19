@@ -410,7 +410,7 @@ unnecessary.
 ```
 
 Given a component (or query expression) and some data, normalize the
-data into the default databaes format according to the query. All
+data into the default database format according to the query. All
 nodes that can be mapped via Ident implementations will be replaced
 with the ident as link. The original node data will be merged into
 tables indexed by ident.
