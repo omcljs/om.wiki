@@ -32,7 +32,6 @@
   * [get-state](#get-state)
   * [get-rendered-state](#get-rendered-state)
   * [set-query!](#set-query)
-  * [set-params!](#set-params)
   * [mounted?](#mounted)
   * [react-ref](#react-ref)
   * [subquery](#subquery)
@@ -272,18 +271,13 @@ Return the rendered component local state.
 ### set-query!
 
 ```clj
-(om.next/set-query! some-component [:foo :baz]})
+(om.next/set-query! some-component {:query [:foo :baz]})
 ```
 
-Mutate the query of a component. Schedules the component for re-render.
-
-### set-params!
-
-```clj
-(om.next/set-params! some-component {:start 5 :end 10})
-```
-
-Mutate the query params of a component. Schedules the component for re-render.
+Change the query of a component. Takes a map containing :params and/or
+:query. :params should be a map of new bindings and :query should be a query
+expression. Will schedule a re-render as well as remote re-sends if
+necessary.
 
 ### mounted?
 
