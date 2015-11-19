@@ -372,7 +372,7 @@ even if an Om Next application is entirely client side.
 Instead of mixing control logic into components as is often
 encountered in React based systems, Om Next moves all state management
 into a router abstraction. Components declaratively request data
-(reads) from the router. In additions, components do not mutate
+(reads) from the router. In addition, components do not mutate
 application state, instead they request application state transitions
 (mutations) and the router will apply the state changes.
 
@@ -392,8 +392,8 @@ describe state transfer (reads) and state transitions (mutations).
 Typical web applications already follow this pattern in the form of
 [REST](https://en.wikipedia.org/wiki/Representational_state_transfer). However
 the unit of composition is incredibly inexpressive, a
-[URL](https://en.wikipedia.org/wiki/Uniform_Resource_Locator). Relay
-and Falcor have already demonstrated the benefits of moving to a
+[URL](https://en.wikipedia.org/wiki/Uniform_Resource_Locator). [Relay](https://facebook.github.io/relay/)
+and [Falcor](http://netflix.github.io/falcor/) have already demonstrated the benefits of moving to a
 richer expression of client demands.
 
 Om Next also departs from tradition and embraces a simple data
