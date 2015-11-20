@@ -26,7 +26,7 @@
 
 ### Community Resources
 Om next is still in alpha and changing rapidly, so some of the following links may be out of date.  A good resource to keep up with current developments is to sign up with the [Clojurians Slack Channel](https://clojurians.slack.com), channel #om.
-* [Overview of Om Next](https://github.com/awkay/om/wiki/Om-Next-Overview)
+* [Overview of Om Next](https://github.com/awkay/om/wiki/Om-Next-Overview) [Companion video](https://youtu.be/IlNrmKYA7Ig)
 * [Reconciler Architecture](https://medium.com/@kovasb/om-next-the-reconciler-af26f02a6fb4)
 * [Kanban Demo](https://github.com/Jannis/om-next-kanban-demo)
 * [Orly](https://github.com/drcode/orly)
