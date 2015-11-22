@@ -41,6 +41,7 @@
   * [parser](#parser)
   * [dispatch](#dispatch)
   * [transact!](#transact)
+  * [force](#force)
 * **Indexing**
   * [ref->components](#ref-components)
   * [class->any](#class-any)
@@ -179,6 +180,22 @@ Returns the query for the component before parameter binding.
 ```
 
 Return the current query parameters for a component.
+
+### query->ast
+
+```clj
+(om.next/query-ast '[(:foo {:bar 1})])
+```
+
+Given a query expression return the AST.
+
+### ast->query
+
+```clj
+(om.next/ast->query ast)
+```
+
+Given a query expression AST, unparse it into a query expression.
 
 ## Components
 
@@ -373,6 +390,17 @@ dispatch on `key`.
 Transition the application state. `transact!` takes two arguments.
 The first argument may be either a component instance or a reconciler.
 The second argument is a **query expression** that includes mutation.
+
+### force
+
+```clj
+(om.next/transact! some-component
+  `[(do/it!) ~(force :foo :custom-remote)])
+```
+
+Attempt to force a read from some specific remote. During parsing this
+is detectable by the presence of an explicit `:target` entry on the
+query AST.
 
 ## Indexing
 
