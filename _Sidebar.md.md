@@ -19,7 +19,7 @@
 * [Documentation](Documentation-(om.next))
 * [Quick start](Quick-Start-(om.next))
 * [FAQ](Om-Next-FAQ)
-* [Components, Identity & Normalization](Components-Identity-Normalization)
+* [Components, Identity & Normalization](Components,-Identity-&-Normalization)
 * [Queries With Unions](Queries-With-Unions)
 * [DataScript Integration Tutorial](DataScript-Integration-Tutorial)
 * [Remote Synchronization Tutorial](Remote-Synchronization-Tutorial)
