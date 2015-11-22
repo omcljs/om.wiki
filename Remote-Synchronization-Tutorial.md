@@ -412,6 +412,8 @@ simple.
 Finally we put it all together:
 
 ```clj
+(def send-chan (chan))
+
 (def reconciler
   (om/reconciler
     {:state   {:search/results []}
