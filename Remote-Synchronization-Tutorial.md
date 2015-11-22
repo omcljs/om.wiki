@@ -331,7 +331,7 @@ Not only do remotes provide a good story for HTTP caching, they also
 provide a good way to divide up async concerns. A query that is
 modified as the user types is a good case for enabling specific
 throttling or other modifications that normal application data fetches
-will not necessarily.
+will not need.
 
 Let's write our UI code:
 
