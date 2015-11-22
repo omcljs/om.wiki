@@ -40,6 +40,7 @@ should look like the following:
   :dependencies [[org.clojure/clojure "1.7.0"]
                  [org.clojure/clojurescript "1.7.170"]
                  [org.omcljs/om "1.0.0-alpha23"]
+                 [org.clojure/core.async "0.2.371" :scope "test"]
                  [figwheel-sidecar "0.5.0-SNAPSHOT" :scope "test"]])
 ```
 
@@ -240,3 +241,198 @@ There's our dynamic query.
 Using the same parsing infrastructure we can present a merged view of
 local state, HTTP cached state, and the user's dynamic query without
 issue.
+
+## Building a Simple Auto-completion Widget
+
+In order to understand how all the remote support fits together we
+will build the simplest possible auto-completion widget. We will elide
+all the various bits of UX finesse that would distract from
+understanding how Om Next deals with remote data sources.
+
+### Markup
+
+Make a file `resources/public/index.html`:
+
+```shell
+mkdir -p resources/public
+touch resources/public/index.html
+```
+
+Change the contents of this file to the following:
+
+```html
+<!DOCTYPE html>
+<html>
+    <head lang="en">
+        <meta charset="UTF-8">
+        <title>Om Tutorial!</title>
+    </head>
+    <body>
+        <div id="app"></div>
+        <script src="js/main.js"></script>
+    </body>
+</html>
+```
+
+### Code
+
+Clear out your `om-tutorial.core` namespace. The ns form should now
+looking like the following:
+
+```clj
+(ns om-tutorial.core
+  (:require-macros [cljs.core.async.macros :refer [go]])
+  (:require [goog.dom :as gdom]
+            [cljs.core.async :as async :refer [<! >! put! chan]]
+            [clojure.string :as string]
+            [om.next :as om :refer-macros [defui]]
+            [om.dom :as dom])
+  (:import [goog Uri]
+           [goog.net Jsonp]))
+```
+
+We then add some top level definitions and helpers. Our widget will
+simply auto-complete with search results from Wikipedia:
+
+```clj
+(enable-console-print!)
+
+(def base-url
+  "http://en.wikipedia.org/w/api.php?action=opensearch&format=json&search=")
+
+(defn jsonp
+  ([uri] (jsonp (chan) uri))
+  ([c uri]
+   (let [gjsonp (Jsonp. (Uri. uri))]
+     (.send gjsonp nil #(put! c %))
+     c)))
+```
+
+Next let's write our read function for our parser:
+
+```clj
+(defmulti read om/dispatch)
+
+(defmethod read :search/results
+  [{:keys [state ast] :as env} k {:keys [query]}]
+  (merge
+    {:value (get @state k [])}
+    (when-not (and (string/blank? query)
+                   (<= 2 (count query)))
+      {:search ast})))
+```
+
+There are a few non-obvious ideas here. We say that we want to
+get remote data if the `query` parameter is not blank and the letter
+count is greater than or equal to 2. This remote is named
+`:search`.
+
+Not only do remotes provide a good story for HTTP caching, they also
+provide a good way to divide up async concerns. A query that is
+modified as the user types is a good case for enabling specific
+throttling or other modifications that normal application data fetches
+will not necessarily.
+
+Let's write our UI code:
+
+```clj
+(defn result-list [results]
+  (dom/ul #js {:key "result-list"}
+    (map #(dom/li nil %) results)))
+
+(defn search-field [ac query]
+  (dom/input
+    #js {:key "search-field"
+         :value query
+         :onKeyUp
+         (fn [e]
+           (om/set-query! ac
+             {:params {:query (.. e -target -value)}}))}))
+
+(defui AutoCompleter
+  static om/IQueryParams
+  (params [_]
+    {:query ""})
+  static om/IQuery
+  (query [_]
+    '[(:search/results {:query ?query})])
+  Object
+  (render [this]
+    (let [{:keys [search/results]} (om/props this)]
+      (dom/div nil
+        (dom/h2 nil "Autocompleter")
+        (cond->
+          [(search-field this (:search-query (om/get-params this)))]
+          (not (empty? results)) (conj (result-list results)))))))
+```
+
+This code is surprisingly declarative - it describes only *what*, not
+*how*. As the user types we change the query. How the data is fetched
+is someone else's problem.
+
+Let's write the *how* code.
+
+We will create a core.async `go` loop that will listen for new search
+queries:
+
+```clj
+(defn search-loop [c]
+  (go
+    (loop [[query cb] (<! c)]
+      (let [[_ results] (<! (jsonp (str base-url query)))]
+        (cb {:search/results results}))
+      (recur (<! c)))))
+```
+
+Pretty straightforward. The `cb` is the callback provided by Om Next
+itself. This callback simply takes the novelty and merges it back into
+the application state.
+
+Next we need our `send` function that'll we'll supply to the
+reconciler:
+
+```clj
+(defn send-to-chan [c]
+  (fn [{:keys [search]} cb]
+    (when search
+      (let [{[search] :children} (om/query->ast search)
+            query (get-in search [:params :query])]
+        (put! c [query cb])))))
+```
+
+This function take a core.async channel and returns a suitable `send`
+function. In our case this is not fully generic as we just want to
+show the basic. Our send function only handles search queries.
+
+We want to extra the requested parameters with bothering with the
+query expression syntax so we leverage `om.next/query->ast`. Getting
+the information out of the AST is simple.
+
+Finally we put it all together:
+
+```
+(def reconciler
+  (om/reconciler
+    {:state   {:search/results []}
+     :parser  (om/parser {:read read})
+     :send    (send-to-chan send-chan)
+     :remotes [:remote :search]}))
+
+(search-loop send-chan)
+
+(om/add-root! reconciler AutoCompleter
+  (gdom/getElement "app"))
+```
+
+We supply `:send` and we declare the `:remotes` present in our
+queries.
+
+That's it!
+
+All the complexity around asynchrony has been pushed to the edge of
+the system. The auto-completion widget is blissful unaware of the
+details of how data will be fetched making it considerably easier to
+test and reason about.
+
+The isolation of `send` also means that the asynchronous portion of
+your application is also easier to mock and test.
