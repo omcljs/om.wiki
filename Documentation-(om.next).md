@@ -58,6 +58,10 @@
   * [merge!](#merge)
   * [app-state](#app-state)
   * [from-history](#from-history)
+* **Remote Integration**
+  * [tempid](#tempid)
+  * [reader](#reader)
+  * [writer](#writer)
 
 # om.dom
 
@@ -558,3 +562,36 @@ modifications, Om will log a UUID associated with an application state
 before the change was applied. You can use the UUID to recover a
 previous application state. Useful for "Fix & Continue" development
 workflows.
+
+## Remote Integration
+
+The following functions are useful when building integration with
+remote data sources and services.
+
+### tempid
+
+```clj
+(om.next/tempid)
+;; #om/id[...]
+```
+
+Returns a unique ID. If a remote transaction offers `:tempids` these
+will be transitioned in the client to stable IDs.
+
+### reader
+
+```clj
+(om.next/reader)
+```
+
+Return a transit JSON reader capable of handling tempids. Can provide
+a map of the standard options as the only argument.
+
+### writer
+
+```clj
+(om.next/writer)
+```
+
+Return a transit JSON writer capable of handling tempids. Can provide
+a map of the standard options as the only argument.
