@@ -400,13 +400,14 @@ reconciler:
         (put! c [query cb])))))
 ```
 
-This function take a **core.async** channel and returns a suitable `send`
+This function takes a **core.async** channel and returns a suitable `send`
 function. In our case this is not fully generic as we just want to
-show the basic. Our send function only handles search queries.
+show the basics. Our `send` function only handles search queries.
 
-We want to extra the requested parameters with bothering with the
-query expression syntax so we leverage `om.next/query->ast`. Getting
-the information out of the AST is simple.
+We want to extract the search string without bothering with the
+surface query expression syntax so we leverage
+`om.next/query->ast`. Getting the information out of the AST is
+simple.
 
 Finally we put it all together:
 
