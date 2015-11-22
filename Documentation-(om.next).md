@@ -18,6 +18,8 @@
   * [get-query](#get-query)
   * [get-unbound-query](#get-unbound-query)
   * [get-params](#get-params)
+  * [query->ast](#query-ast)
+  * [ast->query](#ast-query)
 * **Components**
   * [factory](#factory)
   * [component?](#component)
@@ -164,7 +166,19 @@ Returns the bound query for the component.
 
 ### get-unbound-query
 
+```clj
+(om.next/get-unbound-query MyComponent)
+```
+
+Returns the query for the component before parameter binding.
+
 ### get-params
+
+```clj
+(om.next/get-params x)
+```
+
+Return the current query parameters for a component.
 
 ## Components
 
