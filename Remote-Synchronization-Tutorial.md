@@ -372,7 +372,7 @@ is someone else's problem.
 
 Let's write the *how* code.
 
-We will create a core.async `go` loop that will listen for new search
+We will create a **core.async** `go` loop that will listen for new search
 queries:
 
 ```clj
@@ -400,7 +400,7 @@ reconciler:
         (put! c [query cb])))))
 ```
 
-This function take a core.async channel and returns a suitable `send`
+This function take a **core.async** channel and returns a suitable `send`
 function. In our case this is not fully generic as we just want to
 show the basic. Our send function only handles search queries.
 
