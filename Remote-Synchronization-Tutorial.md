@@ -431,7 +431,7 @@ queries.
 That's it!
 
 All the complexity around asynchrony has been pushed to the edge of
-the system. The auto-completion widget is blissful unaware of the
+the system. The auto-completion widget is blissfully unaware of the
 details of how data will be fetched making it considerably easier to
 test and reason about.
 
