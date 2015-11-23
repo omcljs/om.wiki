@@ -318,7 +318,7 @@ Next let's write our read function for our parser:
   (merge
     {:value (get @state k [])}
     (when-not (or (string/blank? query)
-                  (< (count query)  3))
+                  (< (count query) 3))
       {:search ast})))
 ```
 
