@@ -278,6 +278,14 @@ props or a component. The second argument an be a keyword or
 sequential collection of keys for deeply accessing the computed
 properties.
 
+### get-ident
+
+```clj
+(om.next/get-ident some-component)
+```
+
+Given a component, return its ident
+
 ### set-state!
 
 ```clj
