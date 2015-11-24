@@ -286,6 +286,14 @@ properties.
 
 Set component local state. Will schedule the component for re-render.
 
+### update-state!
+
+```clj
+(om.next/update-state! some-component update :some/key inc)
+```
+
+Update a component's local state. Similar to Clojure(Script)'s update-in.
+
 ### get-state
 
 ```clj
