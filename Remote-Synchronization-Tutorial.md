@@ -362,7 +362,7 @@ Let's write our UI code:
       (dom/div nil
         (dom/h2 nil "Autocompleter")
         (cond->
-          [(search-field this (:search-query (om/get-params this)))]
+          [(search-field this (:query (om/get-params this)))]
           (not (empty? results)) (conj (result-list results)))))))
 ```
 
