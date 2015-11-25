@@ -1,6 +1,6 @@
 ## Introduction
 
-> "There is Tree, only Graph"
+> "There is no Tree, only Graph"
 > &mdash; The Ancients
 
 When building larger systems on top of React you are often faced with
