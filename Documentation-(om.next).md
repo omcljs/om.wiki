@@ -395,7 +395,7 @@ A helper function for writing `read` and `mutate` multimethods that
 dispatch on `key`.
 
 ```clj
-(defmethod mutate om/dispatch)
+(defmulti mutate om/dispatch)
 
 (defmethod mutate `do/something ...)
 ```
