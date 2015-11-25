@@ -183,6 +183,8 @@ Returns the query for the component before parameter binding.
 (om.next/get-params x)
 ```
 
+Return the current query parameters for a component.
+
 ### set-query!
 
 ```clj
@@ -193,8 +195,6 @@ Change the query of a component. Takes a map containing :params and/or
 :query. :params should be a map of new bindings and :query should be a query
 expression. Will schedule a re-render as well as remote re-sends if
 necessary.
-
-Return the current query parameters for a component.
 
 ### query->ast
 
