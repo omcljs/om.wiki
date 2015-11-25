@@ -18,6 +18,7 @@
   * [get-query](#get-query)
   * [get-unbound-query](#get-unbound-query)
   * [get-params](#get-params)
+  * [set-query!](#set-query)
   * [query->ast](#query-ast)
   * [ast->query](#ast-query)
 * **Components**
@@ -33,7 +34,6 @@
   * [update-state!](#update-state)
   * [get-state](#get-state)
   * [get-rendered-state](#get-rendered-state)
-  * [set-query!](#set-query)
   * [mounted?](#mounted)
   * [react-ref](#react-ref)
   * [subquery](#subquery)
@@ -183,6 +183,17 @@ Returns the query for the component before parameter binding.
 (om.next/get-params x)
 ```
 
+### set-query!
+
+```clj
+(om.next/set-query! some-component {:query [:foo :baz]})
+```
+
+Change the query of a component. Takes a map containing :params and/or
+:query. :params should be a map of new bindings and :query should be a query
+expression. Will schedule a re-render as well as remote re-sends if
+necessary.
+
 Return the current query parameters for a component.
 
 ### query->ast
@@ -318,17 +329,6 @@ rendered component state.
 ```
 
 Return the rendered component local state.
-
-### set-query!
-
-```clj
-(om.next/set-query! some-component {:query [:foo :baz]})
-```
-
-Change the query of a component. Takes a map containing :params and/or
-:query. :params should be a map of new bindings and :query should be a query
-expression. Will schedule a re-render as well as remote re-sends if
-necessary.
 
 ### mounted?
 
