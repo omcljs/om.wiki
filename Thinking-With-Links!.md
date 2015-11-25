@@ -1,7 +1,7 @@
 ## Introduction
 
 > "There is Tree, only Graph"
-> - The Ancients
+> &mdash; The Ancients
 
 When building larger systems on top of React you are often faced with
 the problem of structuring your application data so that you can feed
