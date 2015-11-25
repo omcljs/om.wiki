@@ -1,5 +1,8 @@
 ## Introduction
 
+> "There is Tree, only Graph"
+> - The Ancients
+
 When building larger systems on top of React you are often faced with
 the problem of structuring your application data so that you can feed
 the right information into all of your components. This problem is
