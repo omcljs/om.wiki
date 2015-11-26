@@ -103,7 +103,7 @@ Here we see a new pattern for the very first time. We already familiar
 with the 2 element vector representation of **idents**, but we've
 never embedded them directly into query expressions.
 
-When resolving a query parsing will perform lookups at the root of the
+When resolving a query, parsing will perform lookups at the root of the
 application every time it encounters an **ident**. In this case the
 second part of the ident doesn't matter because it is a unique value
 in the application state - `_` signifies this and a lookup will be
