@@ -307,7 +307,7 @@ Change `src/om_tutorial/core.cljs` to look like the following:
               {:name "Jeff" :points 0}]})
 ```
 
-This is the same bit of data we saw above.
+This is the same bit of data we saw above. It is important that the items in `:list/one` and `:list/two` are in a vector. Normalization does not touch items in a list.
 
 ### Adding Reads
 
