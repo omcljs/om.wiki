@@ -143,6 +143,34 @@ can use links in joins and subselect properties if you wish.
 By embracing links you no longer have to write contorted logic to feed
 information to children deep in your view hierarchy.
 
+## Remoting
+
+Astute readers will wonder if this causes problems for remoting since
+this **ident** in this case is a client only concern.
+
+The answer is "No".
+
+Modify your read function to the following:
+
+```clj
+(defmethod read :items
+  [{:keys [query state ast]} k _]
+  (let [st @state]
+    {:value  (om/db->tree query (get st k) st)
+     :remote (update-in ast [:query] #(into [] (remove om/ident?) %))}))
+```
+
+At the REPL try the following:
+
+```clj
+(parser {:state state} (om/get-query LinkList) :remote)
+;; => [{:items [:id :title]}]
+```  
+
+No problems.
+
+## Conclusion
+
 Stop thinking in terms of trees start thinking in terms of graphs and
 links.
 
