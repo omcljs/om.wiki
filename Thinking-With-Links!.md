@@ -14,7 +14,7 @@ concept.
 ## Setup
 
 We assume you are now familiar with the previous tutorial setups. We
-will not cover that material other than the your `project.clj`, which
+will not cover that material other than your `project.clj`, which
 should look like the following:
 
 ```clj
