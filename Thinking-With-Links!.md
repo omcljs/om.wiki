@@ -140,6 +140,9 @@ The remainder of the application looks like the following:
 Add your own links and play around with the various possibilities. You
 can use links in joins and subselect properties if you wish.
 
+By embracing links you no longer have to write contorted logic to feed
+information to children deep in your view hierarchy.
+
 Stop thinking in terms of trees start thinking in terms of graphs and
 links.
 
