@@ -99,7 +99,7 @@ Let's see our first example of embedding links into query expressions.
         (dom/div nil (:email current-user))))))
 ```
 
-Here we see a new pattern for the very first time. We already familiar
+Here we see a new pattern for the very first time. We are already familiar
 with the 2 element vector representation of **idents**, but we've
 never embedded them directly into query expressions.
 
