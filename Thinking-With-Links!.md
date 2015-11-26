@@ -61,7 +61,7 @@ these subviews will need this piece of global information. This
 information has no reification in a database, and we don't actually
 want to pollute our data with component view needs.
 
-**What to do?!?**
+*What to do?!?*
 
 Links to the rescue!
 
