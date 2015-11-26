@@ -90,7 +90,7 @@ Let's see our first example of embedding links into query expressions.
     [:item/by-id id])
   static om/IQuery
   (query [_]
-    '[:id :title [:current-user _]])
+    '[:id :title [:current-user _]]) ;; NEW STUFF
   Object
   (render [this]
     (let [{:keys [title current-user]} (om/props this)]
