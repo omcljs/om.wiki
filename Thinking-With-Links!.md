@@ -123,7 +123,6 @@ The remainder of the application looks like the following:
     [{:items (om/get-query Item)}])
   Object
   (render [this]
-    (println "Render")
     (dom/div
       (dom/h2 nil "A List!")
       (dom/ul nil
