@@ -221,7 +221,6 @@ The entire source for this tutorial follows:
     [{:items (om/get-query Item)}])
   Object
   (render [this]
-    (println "Render")
     (dom/div
       (dom/h2 nil "A List!")
       (dom/ul nil
