@@ -66,7 +66,7 @@ If you deref'ed the `reconciler` you would see the following:
 ```
 
 Notice that all the data has been de-duplicated. In place of the
-original values in `:line/one` and `:list/two` we instead have a
+original values in `:list/one` and `:list/two` we instead have a
 vector that can get be used with `get-in` to get the actual
 data. `"Mary"` now appears only once and all the fields are
 preserved. We can now update `"Mary"` in one location and expect that
