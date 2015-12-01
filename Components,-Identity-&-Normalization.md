@@ -453,7 +453,7 @@ Modify `Person` to the following:
   Object
   (render [this]
     (println "Render Person" (-> this om/props :name))
-    (let [{:keys [points name foo] :as props} (om/props this)]
+    (let [{:keys [points name] :as props} (om/props this)]
       (dom/li nil
         (dom/label nil (str name ", points: " points))
         (dom/button
@@ -601,7 +601,7 @@ The complete source for this tutorial.
   Object
   (render [this]
     (println "Render Person" (-> this om/props :name))
-    (let [{:keys [points name foo] :as props} (om/props this)]
+    (let [{:keys [points name] :as props} (om/props this)]
       (dom/li nil
         (dom/label nil (str name ", points: " points))
         (dom/button
