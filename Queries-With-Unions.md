@@ -262,7 +262,7 @@ The complete code follows:
       (dom/div nil
         (dom/h3 nil (str "Photo: " title))
         (dom/div nil image)
-        (dom/p nil "Caption: ")))))
+        (dom/p nil (str "Caption: " caption))))))
 
 (def photo (om/factory Photo))
 
