@@ -21,6 +21,6 @@ reads just like transactions.
 
 Questions like how to propagate or modify parameters from the
 top-level means users have not yet seriously considered the various
-tools around query - the simple AST. They should be encouraged explore
+tools around query - the simple AST. They should be encouraged to explore
 the possibilities and enumerate what further helpers or additional
 primitives may be missing.
