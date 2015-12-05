@@ -522,7 +522,7 @@ implement. If it is we return a map containing two keys, `:value` as
 before and `:action` which is a thunk. Mutations should return a
 map for `:value`. This map can contain two keys - `:keys` and/or
 `:tempids`. The `:keys` vector is a convenience that communicates what
-read operations should be followed by a mutation. `:tempids` will be
+read operations should follow a mutation. `:tempids` will be
 discussed later. Mutations can easily change multiple aspects of the
 application (think Facebook "Add Friend"). Adding `:value` with a
 `:keys` vector helps users identify stale keys which should be
