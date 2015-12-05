@@ -13,9 +13,9 @@ but they might assume that queries always change state from "below". This is
 fundamentally at odds with routing which is necessarily a global state
 change (from "above") concern.
 
-Instead the documentation should naturally leads users to considering
-always applying `set-query!` to the root component to accomplish their
-goals. This of course invites over-rendering but is precisely where
+Instead the documentation should naturally lead users to consider
+applying `set-query!` to the root component to accomplish their
+goal. This of course invites over-rendering but this is precisely where
 Om Next can be enhanced. `set-query!` could be changed to take a list
 reads just like transactions.
 
