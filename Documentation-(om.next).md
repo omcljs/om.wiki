@@ -311,7 +311,7 @@ Set component local state. Will schedule the component for re-render.
 (om.next/update-state! some-component update :some/key inc)
 ```
 
-Update a component's local state. Similar to Clojure(Script)'s update-in.
+Update a component's local state. Similar to Clojure(Script)'s `swap!`.
 
 ### get-state
 
