@@ -199,7 +199,7 @@ necessary.
 ### query->ast
 
 ```clj
-(om.next/query-ast '[(:foo {:bar 1})])
+(om.next/query->ast '[(:foo {:bar 1})])
 ```
 
 Given a query expression return the AST.
