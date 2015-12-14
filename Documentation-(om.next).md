@@ -57,6 +57,7 @@
   * [remove-root!](#remove-root)
   * [merge!](#merge)
   * [app-state](#app-state)
+  * [app-root](#app-root)
   * [from-history](#from-history)
 * **Remote Integration**
   * [tempid](#tempid)
@@ -565,6 +566,14 @@ configuration. Affected component will be queued for re-render.
 
 Return a reference to the atom managed by the reconciler. Useful when
 reconciler state was initialized with plain data.
+
+### app-root
+
+```clj
+(om.next/app-root reconciler)
+```
+
+Return the application's root component.
 
 ### from-history
 
