@@ -405,13 +405,14 @@ dispatch on `key`.
 
 ```clj
 (om.next/transact! some-component
-  `[(todo/update `{:title "Get Milk!"}) :todos/list])
+  `[(todo/update `{:title "Get Milk!"})
+    :todos/list :todos/else])
 ```
 
 Transition the application state. `transact!` takes two arguments.
 The first argument may be either a component instance or a reconciler.
 The second argument is a **query expression** that includes mutation.
-The query can contain a `:read` key (e.g. `:todos/list`) that will be looked up during re-render.
+The query expression can contain `:read` keys (e.g. `:todos/list`) used to trigger component re-rendering.
 
 ### force
 
