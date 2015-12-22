@@ -411,8 +411,10 @@ dispatch on `key`.
 
 Transition the application state. `transact!` takes two arguments.
 The first argument may be either a component instance or a reconciler.
-The second argument is a **query expression** that includes mutation.  
-The query expression can contain `:read` keys (e.g. `:todos/list`) used to trigger component re-rendering.
+The second argument is a **query expression** that includes mutation. The query 
+expression should contain any keys which should be re-read following the mutations 
+(e.g. `:todos/list`). These reads will schedule components which depend on
+the specified keys to re-render.
 
 ### force
 
