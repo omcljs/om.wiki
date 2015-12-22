@@ -411,7 +411,7 @@ dispatch on `key`.
 
 Transition the application state. `transact!` takes two arguments.
 The first argument may be either a component instance or a reconciler.
-The second argument is a **query expression** that includes mutation.
+The second argument is a **query expression** that includes mutation.  
 The query expression can contain `:read` keys (e.g. `:todos/list`) used to trigger component re-rendering.
 
 ### force
