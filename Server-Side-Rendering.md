@@ -1,4 +1,4 @@
-[Foam](arohner/foam) demonstrates one way to do server-side rendering of Om apps. This document describes Foam's design, and potential ways to integrate it with Om.
+[Foam](https://github.com/arohner/foam) demonstrates one way to do server-side rendering of Om apps. This document describes Foam's design, and potential ways to integrate it with Om.
 
 # Motivation
 
