@@ -73,7 +73,7 @@ Before we do that let's define our read parsing functions:
 (defmethod read :items
   [{:keys [query state]} k _]
   (let [st @state]
-  {:value (om/db->tree query (get st k) st)}))
+    {:value (om/db->tree query (get st k) st)}))
 ```
 
 If you've been through the earlier tutorials this is pretty boring
