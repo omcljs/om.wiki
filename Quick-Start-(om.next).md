@@ -60,7 +60,7 @@ Make it look like the following:
 ```
 
 A Leiningen `project.clj` file simply allows you to declare a variety
-of properties about your project. In our the case the most important
+of properties about your project. In our case the most important
 is the list of `:dependencies`.
 
 Now create a file `script/figwheel.clj`.
