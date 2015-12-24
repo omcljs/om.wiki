@@ -129,7 +129,7 @@ data.
 > to **query expressions**. These results will be in tree form ready
 > to render, but again this form isn't ideal for updates.
 
-Lets see how this works in practice. You can skip the following three
+Let's see how this works in practice. You can skip the following three
 sections if you've already done the setup from the Quick Start.
 
 ## Setting Up
