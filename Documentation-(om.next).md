@@ -11,6 +11,7 @@
 
 * **Macros**
   * [defui](#defui)
+  * [ui](#ui)
 * **Query & Identity**
   * [Ident](#ident)
   * [IQuery](#iquery)
@@ -108,6 +109,20 @@ inherits from `React.Component`. `defui` is like `deftype` but there
 is no support for defining fields. In addition there is special
 handling of the "static" protocols `om.next/Ident`, `om.next/IQuery`
 and `om.next/IQueryParams`. The React component specs and lifecycle methods are available at the [react docs](https://facebook.github.io/react/docs/component-specs.html). 
+
+### ui
+
+```clj
+(ui
+  Object
+  (componentDidMount [this]
+                     (.log js/console "did mount"))
+  (render [this]
+          (div nil "Hello, world!")))
+
+```
+
+Macro for defining anonymous components. Similar to `defui` with the exception that it doesn't take the component's name.
 
 ## Query & Identity
 
