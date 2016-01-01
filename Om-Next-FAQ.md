@@ -44,3 +44,7 @@ Provide a function to the `:send` key of the reconciler's parameter map (along w
 ### Why is my component not rerendered after `transact!`?
 
 `transact!` takes an initiating component and a query expression consisting of mutations and any number of reads. If the initiating component (or any other component) is not rerendered with the mutated data, the first question to ask yourself is: does the transaction affect keys that are not part of the initiating component's query? After the transaction, Om implicitly updates the initiating component based on its query. However, if keys outside the component are affected, they need to be added to the `transact!` query expression explicitly. Assume a component `Foo` has a query `[:foo/bar :foo/baz]` and calls ```(om/transact this `[(app/do-something)])```. If `app/do-something` affects `:foo/bar` or `:foo/baz`, the component will be rerendered with the new data automatically. If it changes`:something/else` however, the call has to be changed to ```(om/transact this `[(app/do-something) :something/else])```.
+
+### Why is `(om/get-state this)` equal to `next-state` in `componentWillUpdate`?
+
+`om/get-state` always returns the most up-to-date state. This is why calling `(om/get-state this)` in the lifecycle method `componentWillUpdate` yields the same value contained in the `next-state` function parameter. If you want to get the state that is currently rendered, use `om/get-rendered-state` instead.
