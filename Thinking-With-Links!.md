@@ -162,7 +162,7 @@ Modify your read function to the following:
 At the REPL try the following:
 
 ```clj
-(parser {:state state} (om/get-query LinkList) :remote)
+(parser {:state state} (om/get-query SomeList) :remote)
 ;; => [{:items [:id :title]}]
 ```  
 
