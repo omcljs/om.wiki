@@ -19,6 +19,7 @@
 * [[Applying Property Based Testing to User Interfaces]]
 * [[Thinking With Links!]]
 * [[Recursive Queries]]
+* [[Error Handling]]
 * [[Temporary Identity]]
 * [[Server Streaming]]
 * [[DataScript Integration Tutorial]]
