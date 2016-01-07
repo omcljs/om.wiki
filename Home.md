@@ -20,6 +20,7 @@
 * [[Thinking With Links!]]
 * [[Recursive Queries]]
 * [[Error Handling]]
+* [[Routing Hooks]]
 * [[Temporary Identity]]
 * [[Server Streaming]]
 * [[DataScript Integration Tutorial]]
