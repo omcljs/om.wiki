@@ -831,7 +831,7 @@ titles. Before `registry-view` write the following:
             (if (:classes x)
               (update-in x [:classes]
                 (fn [cs] (mapv (:classes data) cs)))
-               x) x))))
+               x)))))
 ```
 
 Save everything and you should see the results.
