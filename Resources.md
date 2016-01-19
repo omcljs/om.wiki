@@ -12,3 +12,7 @@
 ### Videos
 
 - [Om Next Introduction](https://www.youtube.com/watch?v=ByNs9TG30E8)
+
+### Emacs
+
+- [om-mode](https://github.com/danielsz/om-mode)
