@@ -358,9 +358,8 @@ trivial example, in larger applications this will be an endless supply
 of incidental complexity.
 
 Previously Om attempted to mitigate deep coupling to state via the
-cursor abstraction. Unfortunately, cursors brought [problems of their
-own](http://blog.circleci.com/why-we-use-om-and-why-were-excited-for-om-next/).
-In Om Next, instead of introducing a new abstraction we simply embrace
+cursor abstraction. Unfortunately, cursors brought problem of their
+own. In Om Next, instead of introducing a new abstraction we simply embrace
 a time tested way of preventing such state coupling – client server
 architecture.
 
