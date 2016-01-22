@@ -11,9 +11,9 @@ declarative data specifications, and a simple convention for routing
 data access and mutations.
 
 Om Next borrows ideas liberally from
-[Facebook's Relay](https://facebook.github.io/relay/),
-[Netflix's Falcor](http://netflix.github.io/falcor/), and
-[Cognitect's Datomic](http://www.datomic.com). If you are not familiar
+[Facebook’s Relay](https://facebook.github.io/relay/),
+[Netflix’s Falcor](http://netflix.github.io/falcor/), and
+[Cognitect’s Datomic](http://www.datomic.com). If you are not familiar
 with these technologies, fear not, this tutorial makes few
 assumptions. You will be guided through all the core concepts of Om
 Next. This will prepare you for later tutorials that show custom
@@ -156,7 +156,7 @@ Start Figwheel:
 lein run -m clojure.main script/figwheel.clj
 ```
 
-For enhanced REPL behavior it's recommended that you install
+For enhanced REPL behavior it’s recommended that you install
 [rlwrap](http://utopia.knoware.nl/~hlub/uck/rlwrap/). Under OS X this
 can be easily done with [brew](http://brew.sh).
 
@@ -168,13 +168,13 @@ rlwrap lein run -m clojure.main script/figwheel.clj
 
 Point your browser at
 [http://localhost:3449](http://localhost:3449). You should see a blank
-page with the title "Om Tutorial!" visible on your browser tab.
+page with the title “Om Tutorial!” visible on your browser tab.
 
 Open the Chrome Developer Tools with the **View > Developer >
 JavaScript Console** menu. In the JavaScript Console you should see
 `Hello, world!` printed out.
 
-Let's write our first component!
+Let’s write our first component!
 
 ## Your First Component
 
@@ -199,25 +199,25 @@ Edit `src/om_tutorial/core.cljs` to look like the following:
 Try modifying the `"Hello, world!"` string and saving the file. You
 should see that the browser updates immediately.
 
-This file presents a lot of new ideas, let's break them down.
+This file presents a lot of new ideas, let’s break them down.
 
 ### The `ns` form
 
 The very first thing we encounter is the ClojureScript `ns` form. This
 declares the current namespace (in other languages you might call this
-"module"). We require the `goog.dom`, `om.next`, and `om.dom`
-libraries. Other languages might call this process "importing".
+“module”). We require the `goog.dom`, `om.next`, and `om.dom`
+libraries. Other languages might call this process “importing”.
 
 ### `defui`
 
 The `defui` macro gives us a succinct syntax for declaring Om
-components. `defui` supports many of the features of ClojureScript's
+components. `defui` supports many of the features of ClojureScript’s
 `deftype` and `defrecord` with a variety of modifications better
 suited to the definition of React components.
 
 If you are familiar with Om, you will notice this is a big
 departure. Om Next components are truly plain JavaScript classes. This
-component only declares one *JavaScript* `Object` method - `render`.
+component only declares one *JavaScript* `Object` method – `render`.
 
 Finally, in order to create an Om component we must first produce a
 factory from the component class. The function returned by
@@ -229,7 +229,7 @@ data structure.
 
 `render` should return an Om Next or React component. In our case we
 return a `div`. Components are usually constructed from two or more
-arguments. The first argument will be `props` - the properties that
+arguments. The first argument will be `props` – the properties that
 will customize the component in some way. The remaining arguments will
 be `children`, the sub-components hosted by this node.
 
@@ -240,7 +240,7 @@ be `children`, the sub-components hosted by this node.
 ## Parameterizing Your Components
 
 Like plain React components, Om Next components take `props` as their
-first argument and `children` as the remaining ones. Let's modify our
+first argument and `children` as the remaining ones. Let’s modify our
 file to look like the following:
 
 ```clj
@@ -261,8 +261,8 @@ file to look like the following:
   (gdom/getElement "app"))
 ```
 
-This is slightly more verbose than our previous example but we've
-gained abstraction power - the `HelloWorld` component no longer hard
+This is slightly more verbose than our previous example but we’ve
+gained abstraction power – the `HelloWorld` component no longer hard
 codes a specific string.
 
 For example we can change our code to the following:
@@ -361,7 +361,7 @@ Previously Om attempted to mitigate deep coupling to state via the
 cursor abstraction. Unfortunately, cursors brought [problems of their
 own](http://blog.circleci.com/why-we-use-om-and-why-were-excited-for-om-next/).
 In Om Next, instead of introducing a new abstraction we simply embrace
-a time tested way of preventing such state coupling - client server
+a time tested way of preventing such state coupling – client server
 architecture.
 
 ## Client Server Architecture
@@ -404,14 +404,14 @@ routing. The data representation is a variant on s-expressions,
 [EDN](https://github.com/edn-format/edn).
 
 Because of these important differences, in Om Next we call this process
-"parsing" rather than routing. The rationale for this departure will
+“parsing” rather than routing. The rationale for this departure will
 become more self-evident as the tutorial progresses.
 
 ### Parsing & Query Expressions
 
 We will first study parsing in isolation.
 
-Parsing involves handing two kinds of expressions - reads and
+Parsing involves handing two kinds of expressions – reads and
 mutations. Reads should return the requested application state,
 mutations should transition the application state to some new
 desired state and describe what changed.
@@ -472,7 +472,7 @@ checks if the application state contains the key. Read functions must
 return a hash map containing a `:value` entry (note the `:not-found`
 value shown here for missing keys has no special meaning in Om Next).
 
-Let's create a parser:
+Let’s create a parser:
 
 ```clj
 (def my-parser (om/parser {:read read}))
@@ -504,7 +504,7 @@ generated events like mouse clicks, keyboard events, and touch
 gestures. We need to supply a function that interprets these requests
 for application state transition.
 
-Let's create a simple `mutate` function. The signature is identical to
+Let’s create a simple `mutate` function. The signature is identical to
 read functions, however the return value is different. Copy and paste
 the following into your Figwheel REPL:
 
@@ -521,11 +521,11 @@ the following into your Figwheel REPL:
 We first check that the key is a mutation that we actually
 implement. If it is we return a map containing two keys, `:value` as
 before and `:action` which is a thunk. Mutations should return a
-map for `:value`. This map can contain two keys - `:keys` and/or
+map for `:value`. This map can contain two keys – `:keys` and/or
 `:tempids`. The `:keys` vector is a convenience that communicates what
 read operations should follow a mutation. `:tempids` will be
 discussed later. Mutations can easily change multiple aspects of the
-application (think Facebook "Add Friend"). Adding `:value` with a
+application (think Facebook “Add Friend”). Adding `:value` with a
 `:keys` vector helps users identify stale keys which should be
 re-read. The guiding principle here shares common goals with
 [HATEOAS](https://en.wikipedia.org/wiki/HATEOAS).
@@ -647,7 +647,7 @@ whatever `:state` parameter was provided to the reconciler.
 
 ### More about `om.next/transact!`
 
-Components can run transactions. But for development convenience it's
+Components can run transactions. But for development convenience it’s
 also possible to submit transactions directly to the reconciler.
 
 Try the following at Figwheel REPL:
@@ -731,8 +731,8 @@ Change `src/om_tutorial/core.cljs` to look like the following:
 ```
 
 By now, most of the the bits related to parsing should be
-familiar to you so we'll focus only on the new ideas. We switched
-our `read` function to a multimethod - this makes it easier to add cases
+familiar to you so we’ll focus only on the new ideas. We switched
+our `read` function to a multimethod – this makes it easier to add cases
 in an open ended way.
 
 We implement the `:animals/list` case. We are finally using `params`, and
@@ -743,8 +743,8 @@ This brings us to the `AnimalsList` component. This component defines
 method should return a map of bindings. These will be used to replace
 any occurrences of `?some-var` in the actual query.
 
-At the Figwheel REPL try the following (you haven't seen
-`om.next/class->any` yet, we'll explain it in a moment):
+At the Figwheel REPL try the following (you haven’t seen
+`om.next/class->any` yet, we’ll explain it in a moment):
 
 ```clj
 (in-ns 'om-tutorial.core)
@@ -756,7 +756,7 @@ It should be clear now that the params have been bound to the query.
 
 ### Change the Query!
 
-Let's change the query by modifying the parameters. This can be done
+Let’s change the query by modifying the parameters. This can be done
 with `om.next/set-query!`.
 
 ```clj
@@ -770,7 +770,7 @@ log an event in the Chrome JavaScript Console. Query modifications mutate
 the state of program and thus are also recorded into the application
 state history log.
 
-Grab one of the UUIDs and you'll see that query state is maintained
+Grab one of the UUIDs and you’ll see that query state is maintained
 when you time travel (again your UUID will not be the one below!):
 
 ```clj
@@ -800,9 +800,9 @@ and enhances interactive development.
 ### Wrapping Up
 
 This wraps up the Om Next fundamentals. Take a breather and dive into
-the second tutorial when you're ready. The following tutorial shows
+the second tutorial when you’re ready. The following tutorial shows
 how Om Next provides a powerful but simple tool for cutting across
-the component tree - identity:
+the component tree – identity:
 
 * [[Components, Identity & Normalization]]
 
