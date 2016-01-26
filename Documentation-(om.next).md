@@ -244,10 +244,10 @@ Given a query expression AST, unparse it into a query expression.
 
 ```clj
 (om.next/focus-query [{:foo [:bar :baz]} :woz] [:foo :bar])
-;; => [{:foo [:bar]}]"
+;; => [{:foo [:bar]}]
 ```
 
-Given a query, focus it along the specified path.
+Given a query, focus it along the specified path. 
 
 ## Components
 
