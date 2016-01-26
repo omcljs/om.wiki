@@ -23,6 +23,7 @@
   * [update-query!](#update-query)
   * [query->ast](#query-ast)
   * [ast->query](#ast-query)
+  * [focus-query](#focus-query)
 * **Components**
   * [factory](#factory)
   * [component?](#component)
@@ -238,6 +239,15 @@ Given a query expression return the AST.
 ```
 
 Given a query expression AST, unparse it into a query expression.
+
+### focus-query
+
+```clj
+(om.next/focus-query [{:foo [:bar :baz]} :woz] [:foo :bar])
+;; => [{:foo [:bar]}]"
+```
+
+Given a query, focus it along the specified path.
 
 ## Components
 
