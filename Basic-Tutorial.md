@@ -254,8 +254,8 @@ Then change the `om/root` expression to the following and save:
   {:target (. js/document (getElementById "app0"))})
 ```
 
-As we can see ClojureScript offers powerful functional tools that put
-most templating languages completely to shame.
+As we can see ClojureScript offers powerful functional tools that can
+produce complex HTML without the use of templates.
 
 ## Your first Om component
 
