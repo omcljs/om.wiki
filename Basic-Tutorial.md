@@ -133,7 +133,7 @@ with the following:
   {:target (. js/document (getElementById "app0"))})
 ```
 
-Refresh your browser. You should see just one `h2` tag on the
+Refresh your browser. You should see one `h2` tag on the
 page. Copy and paste the `om/root` expression and edit the second
 one to look like the following:
 
@@ -297,13 +297,13 @@ After `app-state` let's add the following code:
           (om/build-all contact-view (:contacts data)))))))
 ```
 
-In order to build an Om component we must use `om.core/build` for a single
+To build an Om component we must use `om.core/build` for a single
 component and `om.core/build-all` to build many components. In this case
 we want to display a contact list so we use a vector of contacts as the
 cursor. `contacts-view` returns a `div` with a `h2` and `ul` tag in it. We
 want to render several `li` elements so we call `apply` on `dom/ul`. If
 you wanted to render a single component, the cursor would probably not be
-a vector and you would just `om.core/build` the component without
+a vector and you would `om.core/build` the component without
 `apply`ing it to a root node.
 
 
@@ -437,7 +437,7 @@ worry we'll walk through all of it.
 **Reminder:** Notice that we're using `vec` to transform the result of `remove` (a lazy sequence) back into a vector, consistent with our aforementioned rule that state should only consist of associative data structures like maps and vectors.
 
 First we set the initial state by implementing `om/IInitState`. We
-just allocate a core.async channel. It's extremely important we don't
+allocate a core.async channel. It's extremely important we don't
 do this in a `let` binding around `reify`. This is a common
 mistake. Remember the `contacts-view` function will potentially be
 invoked many, many times. We also change `om/IRender` to
@@ -691,7 +691,7 @@ optimization of always rendering on requestAnimationFrame.
 ## Higher Order Components
 
 The most powerful components are those whose sub-components can be
-parameterized. In order to focus on this concept let's leave aside user
+parameterized. To focus on this concept let's leave aside user
 input and other complications for now. As a challenge you should try
 to re-add these facilities yourself after you've worked through this
 section.
@@ -928,7 +928,7 @@ When the input loses focus we want to exit editing mode:
 
 These are all helpers for our soon to be written `editable`
 component. `editable` takes a JavaScript string and presents it while
-also making it editable. In order for this to work the JavaScript
+also making it editable. For this to work, the JavaScript
 string needs to support the Om cursor interface. We don't need to
 implement this ourselves but we do need to make sure that JavaScript
 strings implement `ICloneable` so that Om can do the hard work for us
@@ -1034,7 +1034,7 @@ That's it, save it. You should now be able to edit class titles in the
 `classes-view`. Notice that the class titles in `registry-view` stay
 perfectly in sync.
 
-As a challenge render the classes in `professor-view` with `editable`
+As a challenge, render the classes in `professor-view` with `editable`
 instead of just rendering strings. It's just a one line change. If you
 get it working notice how editing the class titles from deep within
 the `registry-view` "just works". This is the modularity that Om
