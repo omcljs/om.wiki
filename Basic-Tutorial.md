@@ -200,11 +200,11 @@ the `om/root` expression to the following and save it:
 ```
 
 If you right click on the list in Google Chrome and select **Inspect
-Element** you should see that the `ul` tag in the DOM does indeed have
+Element**, you should see that the `ul` tag in the DOM now has
 its CSS class attribute set to "animals".
 
-`#js {...}` and `#js [...]` is what is referred to as a reader
-literal. ClojureScript supports data literals for JavaScript via
+`#js {...}` and `#js [...]` are reader
+literals. ClojureScript supports data literals for JavaScript via
 `#js`.
 
 `#js {...}` is for JavaScript objects:
@@ -220,8 +220,7 @@ literal. ClojureScript supports data literals for JavaScript via
 #js [1 2 3]
 ```
 
-The `#js` reader literal support is shallow, take note of the
-following:
+The `#js` reader literal support is shallow: if you nest an array or object inside another, it'll be treated as the ClojureScript type, not a JavaScript type. For instance:
 
 ```clj
 #js {:foo [1 2 3]} ;; a JS object with a persistent vector in it
@@ -229,9 +228,9 @@ following:
 
 ## Life without a templating language
 
-In Om you have the full power of the ClojureScript language when building
-your user interface. At the same time, Om leaves the door open for
-alternate syntaxes for describing the DOM if that's your cup of tea.
+In Om, you have the full power of the ClojureScript language when building
+your user interface. But Om also leaves the door open for
+alternate syntaxes to describe the DOM if that's your cup of tea.
 
 Let's edit our code so we get zebra striping on the list. Let's add a
 helper function `stripe` before the `om/root` expression:
