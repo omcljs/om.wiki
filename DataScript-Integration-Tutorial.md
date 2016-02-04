@@ -36,9 +36,9 @@ Make it look like the following:
   :description "My first Om program!"
   :dependencies [[org.clojure/clojure "1.7.0"]
                  [org.clojure/clojurescript "1.7.170"]
-                 [org.omcljs/om "1.0.0-alpha21"]
+                 [org.omcljs/om "1.0.0-alpha30"]
                  [datascript "0.13.1"]
-                 [figwheel-sidecar "0.5.0-SNAPSHOT" :scope "test"]])
+                 [figwheel-sidecar "0.5.0-6" :scope "test"]])
 ```
 
 A Leiningen `project.clj` file simply allows you to declare a variety
