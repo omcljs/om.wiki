@@ -89,7 +89,8 @@ Your `ns` form should look like the following:
   (:require [clojure.test.check :as tc]
             [clojure.test.check.generators :as gen]
             [clojure.test.check.properties :as prop]
-            [om.next :as om :refer-macros [defui]]))
+            [om.next :as om :refer-macros [defui]]
+            [om.dom :as dom]))
 ```
 
 We import the various bits of `test.check` that we'll need and we only
