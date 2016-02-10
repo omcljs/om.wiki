@@ -545,10 +545,7 @@ normalize the data with the query supplied by the root component.
 * `:parser` - a parser
 * `:normalize` - whether to normalize the data provided by the
   user. If reconciler is given `IAtom` for `:state` this defaults to
-  `false`. If you want to supply a normalized state and also have
-  normalization turned on (while preventing Om from trying to re-normalize
-  your already hand-normalized initial state), just add `:normalized true` 
-  to your initial state and specify `true` for this option.
+  `false`.
 * `:remotes` - a vector logical remotes present in the system. Remotes
   are simply user specified keywords.
 * `:send` - a function of two arguments. The first argument will be a
