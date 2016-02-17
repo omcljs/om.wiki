@@ -344,7 +344,7 @@ Let's write our UI code:
   (dom/input
     #js {:key "search-field"
          :value query
-         :onKeyUp
+         :onChange
          (fn [e]
            (om/set-query! ac
              {:params {:query (.. e -target -value)}}))}))
