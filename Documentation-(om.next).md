@@ -47,7 +47,6 @@
   * [force](#force)
 * **Indexing**
   * [ref->components](#ref-components)
-  * [class->any](#class-any)
   * [ref->any](#ref-any)
   * [class->any](#class-any)
 * **Normalization / Denormalization (Default Database)**
