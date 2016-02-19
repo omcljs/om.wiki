@@ -26,4 +26,4 @@ Currently, getting the root query of an Om Next app will not return an updated v
 
 3. `build-index` would most probably be fixed for free because it just uses `get-query` on the root and goes from there.
 
-4) `full-query` would also be fixed for free because it leverages the indexes which we fixed in 3).
+4. `full-query` would also be fixed for free because it leverages the indexes which we fixed in 3).
