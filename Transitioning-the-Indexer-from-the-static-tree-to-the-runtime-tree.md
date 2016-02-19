@@ -4,7 +4,7 @@ Currently, getting the root query of an Om Next app will not return an updated v
 
 ### Possible solutions
 
-#### restrict `set-query`'s behavior
+#### Restrict `set-query!`'s behavior
 
 1. Restricting `set-query!` such that:
   - we only allow an instance to set its query if it satisfies at least one of the following:
