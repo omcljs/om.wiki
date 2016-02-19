@@ -8,10 +8,13 @@ Currently, getting the root query of an Om Next app will not return an updated v
 
 1. Restricting `set-query!` such that:
   - we only allow an instance to set its query if it satisfies at least one of the following:
+
     1.1 the instance has a `ref`, independently of how many instances of such class exist
       - we can get this new query via `subquery` later
+
     1.2 there's only one instance of this class in its `data-path`
       - this is possibly preferred over `class-path` since it builds directly on the structure of the queries in the app
+
     1.3. if none of the above apply, we change the query for the class
       - this allows dynamism in setting the query for all the instances of a certain class in a join
       - comparable to setting the query of all posts in a Dashboard similar to the "Queries with Unions" tutorial
