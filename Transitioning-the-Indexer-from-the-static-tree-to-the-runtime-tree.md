@@ -7,7 +7,7 @@ Currently, getting the root query of an Om Next app will not return an updated v
 #### restrict `set-query`'s behavior
 
 1. Restricting `set-query!` such that:
-  - we only allow an instance to set its query if:
+  - we only allow an instance to set its query if it satisfies at least one of the following:
     1. the instance has a `ref`, independently of how many instances exist of such class
       - we can get this new query via `subquery` later
     2. there's only one instance of this class in its `data-path`
