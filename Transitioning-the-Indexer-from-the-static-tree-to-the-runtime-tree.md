@@ -1,13 +1,15 @@
-# Transitioning the Indexer from the static tree to the runtime tree
+## Transitioning the Indexer from the static tree to the runtime tree
 
 Currently, getting the root query of an Om Next app will not return an updated view on the app's query structure if some child instance of the root has changed its query. Transitioning the indexer to the runtime tree would allow a consistent view of the UI tree with respect to query structure. In order to achieve that, a few constraints need to be introduced in the way we allow components to change their queries at runtime.
 
-## Possible solutions
+### Possible solutions
 
-### 1
+#### restrict `set-query`'s behavior
+
 1. Restricting `set-query!` such that:
   - we only allow an instance to set its query if:
-    1. the instance has a `ref`, independently of how many instances exist of such class (we can get this new query via `subquery` later);
+    1. the instance has a `ref`, independently of how many instances exist of such class
+      - we can get this new query via `subquery` later
     2. there's only one instance of this class in its `data-path`
       - this is possibly preferred over `class-path` since it builds directly on the structure of the queries in the app
     3. if none of the above apply, we change the query for the class
