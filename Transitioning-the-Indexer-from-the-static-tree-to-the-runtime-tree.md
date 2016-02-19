@@ -22,6 +22,7 @@ Currently, getting the root query of an Om Next app will not return an updated v
 2) `get-query` would need to be modified for component instances in order to make it work with the new semantics of `set-query!`
   - Disadvantages:
     - Because we allow queries to change in a class-wise fashion (see 1.3) and we can't access the reconciler from classes, we can't store these queries in state, or else we won't be able to get them from `get-query`
+    - Because we look for the updated query of a class in `get-query`, getting the original query is no longer possible and in case we want to support it, a new helper would be necessary (as well as storing the original query as a field in the component class)
 
 3) `build-index` would most probably be fixed for free because it just uses `get-query` on the root and goes from there.
 
