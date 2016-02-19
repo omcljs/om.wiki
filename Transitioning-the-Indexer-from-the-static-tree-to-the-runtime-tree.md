@@ -8,15 +8,17 @@ Currently, getting the root query of an Om Next app will not return an updated v
 
 1. Restricting `set-query!` such that:
   - we only allow an instance to set its query if it satisfies at least one of the following:
-    1. the instance has a `ref`, independently of how many instances of such class exist
+    1.1 the instance has a `ref`, independently of how many instances of such class exist
       - we can get this new query via `subquery` later
-    2. there's only one instance of this class in its `data-path`
+    1.2 there's only one instance of this class in its `data-path`
       - this is possibly preferred over `class-path` since it builds directly on the structure of the queries in the app
-    3. if none of the above apply, we change the query for the class
+    1.3. if none of the above apply, we change the query for the class
       - this allows dynamism in setting the query for all the instances of a certain class in a join
       - comparable to setting the query of all posts in a Dashboard similar to the "Queries with Unions" tutorial
 
 2) `get-query` would need to be modified for component instances in order to make it work with the new semantics of `set-query!`
+  - Disadvantages:
+    - Because we allow queries to change in a class-wise fashion (see 1.3) and we can't access the reconciler from classes, we can't store these queries in state, or else we won't be able to get them from `get-query`
 
 3) `build-index` would most probably be fixed for free because it just uses `get-query` on the root and goes from there.
 
