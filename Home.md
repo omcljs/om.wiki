@@ -41,3 +41,4 @@ Om next is still in alpha and changing rapidly, so some of the following links m
 * [Orly](https://github.com/drcode/orly)
 * [Starter (with simple remote)](https://github.com/jdubie/om-next-starter)
 * [Copaste] (https://github.com/Jannis/copaste)
+* [Routing in Om Next — a Catalog of Approaches] (http://anmonteiro.com/2016/02/routing-in-om-next-a-catalog-of-approaches/) (02/2016)
