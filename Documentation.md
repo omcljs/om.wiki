@@ -252,10 +252,7 @@ Perform any necessary cleanup in this method, such as invalidating timers or cle
    ...)
 ```
 
-`owner` is the backing Om component. `om.core/get-props` returns the
-*cursor* into the application state associated with the Om
-component. A *cursor* is a piece of the application state that knows
-how to update itself.
+`owner` is the backing Om component. `om.core/get-props` returns the value associated with the component. This value is associated with the component by `om.core/build` (and is referred to simply as `x` in the documentation for `build`). The value is usually a *cursor*, although any value is actually permitted. A *cursor* is a piece of the application state that knows how to update itself.
 
 ### get-state
 
