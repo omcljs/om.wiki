@@ -15,7 +15,7 @@ benefits greatly from the good bits of Object Oriented thinking and Om
 leaves these be.
 
 ## Components
-An Om `component` is analogous to a HTML element. It is a "piece" of encapsulation
+An Om *component* is analogous to a HTML element. It is a "piece" of encapsulation
  that may or may not contain mutable UI code or elements.
 
 Om offers an approach more or less analogous to
