@@ -15,8 +15,7 @@ benefits greatly from the good bits of Object Oriented thinking and Om
 leaves these be.
 
 ## Components
-An Om *component* is analogous to a HTML element. It is a "piece" of encapsulation
- that may or may not contain mutable UI code or elements.
+An Om *component* is analogous to a HTML element. So it may or may not contain other elements. In this case(in contrast to HTML elements), we create a component because we want to interact with the data in it.
 
 Om offers an approach more or less analogous to
 React's, but we do not actually pass raw React props or states to
