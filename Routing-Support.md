@@ -4,7 +4,7 @@ routing solutions. There are two challenges to overcome here - one is
 user assumptions about how Om Next is intended to be used, the other is
 sufficiently decomplected primitives to accomplish said goal. We
 should create more documentation to prevent the former and add
-primitives where they are missing to address the later. Otherwise this
+primitives where they are missing to address the latter. Otherwise this
 quickly leads users to routing solution that while they may work, have
 sub-optimal properties.
 
