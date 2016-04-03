@@ -815,7 +815,7 @@ clean of conditionals.
       (dom/div #js {:id "registry"}
         (dom/h2 nil "Registry")
         (apply dom/ul nil
-          (om/build-all entry-view (people data)))))))
+          (om/build-all entry-view (:people data)))))))
 ```
 
 The only missing bit now is the `people` function. We want to make
