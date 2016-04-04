@@ -23,9 +23,11 @@ implementers of the life cycle protocols. Instead we pass immutable
 values in both cases.
 
 While it may not seem so at first, it's useful to preserve something
-like React's component local state for two reasons. Often you do not
+like React's component local state for two reasons:
+- Often you do not
 want to pollute the original data with transient application state
-information. Editing a text field is a good example of this. The other
+information, editing a text field is a good example of this. 
+- The other
 useful aspect of being able to set component local state is that it's
 always guaranteed to be up-to-date. This is not true for application
 state since Om renders on `requestAnimationFrame`, and application
@@ -47,7 +49,7 @@ props are actually a *cursor* into the app state. Cursors are
 conceptually related to functional lenses and zippers. Don't be
 afraid–it just means that Om component props *internally* maintain
 path information to determine their location in the app state. You can
-interact with them with many of the standard Clojure APIs. You can
+interact with them through many of the standard Clojure APIs. You can
 even make cursors out of JavaScript natives like numbers and strings!
 Cursors means Om components are freed from knowing or caring where in the
 app state their data comes from while still having the ability to update it
