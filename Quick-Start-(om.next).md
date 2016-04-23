@@ -55,7 +55,7 @@ Make it look like the following:
   :description "My first Om program!"
   :dependencies [[org.clojure/clojure "1.7.0"]
                  [org.clojure/clojurescript "1.7.170"]
-                 [org.omcljs/om "1.0.0-alpha22"]
+                 [org.omcljs/om "1.0.0-alpha24"]
                  [figwheel-sidecar "0.5.0-SNAPSHOT" :scope "test"]])
 ```
 
