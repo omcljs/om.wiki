@@ -55,7 +55,7 @@ Make it look like the following:
   :description "My first Om program!"
   :dependencies [[org.clojure/clojure "1.7.0"]
                  [org.clojure/clojurescript "1.7.170"]
-                 [org.omcljs/om "1.0.0-alpha24"]
+                 [org.omcljs/om "1.0.0-alpha34"]
                  [figwheel-sidecar "0.5.0-SNAPSHOT" :scope "test"]])
 ```
 
@@ -283,7 +283,8 @@ For example we can change our code to the following:
 (js/ReactDOM.render
   ;; CHANGED
   (apply dom/div nil
-    (map #(hello {:title (str "Hello " %)})
+    (map #(hello {:react-key %
+                  :title (str "Hello " %)})
       (range 3)))
   (gdom/getElement "app"))
 ```
