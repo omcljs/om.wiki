@@ -45,6 +45,10 @@ Provide a function to the `:send` key of the reconciler's parameter map (along w
 
 `transact!` takes an initiating component and a query expression consisting of mutations and any number of reads. If the initiating component (or any other component) is not rerendered with the mutated data, the first question to ask yourself is: does the transaction affect keys that are not part of the initiating component's query? After the transaction, Om implicitly updates the initiating component based on its query. However, if keys outside the component are affected, they need to be added to the `transact!` query expression explicitly. Assume a component `Foo` has a query `[:foo/bar :foo/baz]` and calls ```(om/transact this `[(app/do-something)])```. If `app/do-something` affects `:foo/bar` or `:foo/baz`, the component will be rerendered with the new data automatically. If it changes`:something/else` however, the call has to be changed to ```(om/transact this `[(app/do-something) :something/else])```.
 
+### Shouldn't there be some way for the reconciler to add read-keys for transactions?
+
+We're following Relay & Falcor's rationale here: The server shouldn't push arbitrary data back to the client. And the UI knows what to update. The trick is, to pick meaningful data keys and/or idents and use those as read-keys.
+
 ### Why is `(om/get-state this)` equal to `next-state` in `componentWillUpdate`?
 
 `om/get-state` always returns the most up-to-date state. This is why calling `(om/get-state this)` in the lifecycle method `componentWillUpdate` yields the same value contained in the `next-state` function parameter. If you want to get the state that is currently rendered, use `om/get-rendered-state` instead.
