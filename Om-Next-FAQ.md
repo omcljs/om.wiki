@@ -52,3 +52,7 @@ We're following Relay & Falcor's rationale here: The server shouldn't push arbit
 ### Why is `(om/get-state this)` equal to `next-state` in `componentWillUpdate`?
 
 `om/get-state` always returns the most up-to-date state. This is why calling `(om/get-state this)` in the lifecycle method `componentWillUpdate` yields the same value contained in the `next-state` function parameter. If you want to get the state that is currently rendered, use `om/get-rendered-state` instead.
+
+### What does `{:value {:keys []}}` do from a mutation result map
+
+`{:value {:keys []}}` does absolutely nothing. You can add this to your mutations as documentation on which keys you should put after a `transact!` call.
