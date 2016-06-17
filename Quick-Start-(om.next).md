@@ -730,7 +730,7 @@ Change `src/om_tutorial/core.cljs` to look like the following:
   AnimalsList (gdom/getElement "app"))
 ```
 
-By now, most of the the bits related to parsing should be
+By now, most of the bits related to parsing should be
 familiar to you so we’ll focus only on the new ideas. We switched
 our `read` function to a multimethod – this makes it easier to add cases
 in an open ended way.
