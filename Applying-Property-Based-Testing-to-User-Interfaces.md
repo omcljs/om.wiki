@@ -88,7 +88,7 @@ Your `ns` form should look like the following:
 (ns om-tutorial.core
   (:require [clojure.test.check :as tc]
             [clojure.test.check.generators :as gen]
-            [clojure.test.check.properties :as prop]
+            [clojure.test.check.properties :as prop :include-macros true]
             [om.next :as om :refer-macros [defui]]
             [om.dom :as dom]))
 ```
