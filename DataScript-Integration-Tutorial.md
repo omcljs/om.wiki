@@ -245,7 +245,7 @@ state will not be the same):
 ;;                          [1 :app/title "Hello, DataScript!" 536870913]]}
 ```
 
-That's all there is to it! Due to it's support for Datomic Pull
+That's all there is to it! Due to its support for Datomic Pull
 Syntax, DataScript is a natural fit for Om Next applications
 especially if they do not or cannot have significant remote service
 integration.
