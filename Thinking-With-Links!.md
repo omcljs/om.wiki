@@ -156,7 +156,7 @@ Modify your read function to the following:
   [{:keys [query state ast]} k _]
   (let [st @state]
     {:value  (om/db->tree query (get st k) st)
-     :remote (update-in ast [:query] #(into [] (remove om/ident?) %))}))
+     :remote (update-in ast [:query] #(into [] (remove om.util/ident?) %))}))
 ```
 
 At the REPL try the following:
