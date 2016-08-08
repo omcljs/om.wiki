@@ -123,11 +123,10 @@ The remainder of the application looks like the following:
     [{:items (om/get-query Item)}])
   Object
   (render [this]
-    (dom/div
-      (dom/h2 nil "A List!")
-      (dom/ul nil
-        (map item (-> this om/props :items))))))
-
+    (dom/div nil
+             (dom/h2 nil "A List!")
+             (dom/ul nil
+                     (map item (-> this om/props :items))))))
 (def reconciler
   (om/reconciler
     {:state init-data
@@ -220,10 +219,10 @@ The entire source for this tutorial follows:
     [{:items (om/get-query Item)}])
   Object
   (render [this]
-    (dom/div
-      (dom/h2 nil "A List!")
-      (dom/ul nil
-        (map item (-> this om/props :items))))))
+    (dom/div nil
+             (dom/h2 nil "A List!")
+             (dom/ul nil
+                     (map item (-> this om/props :items))))))
 
 (def reconciler
   (om/reconciler
