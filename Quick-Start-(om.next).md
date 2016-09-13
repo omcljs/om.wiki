@@ -520,7 +520,7 @@ the following into your Figwheel REPL:
 
 We first check that the key is a mutation that we actually
 implement. If it is we return a map containing two keys, `:value` as
-before and `:action` which is a thunk (please use another word or explain what a thunk is). Mutations should return a
+before and `:action` which is a thunk, i.e. a function that takes no arguments. Mutations should return a
 map for `:value`. This map can contain two keys – `:keys` and/or
 `:tempids`. The `:keys` vector is a convenience that communicates what
 read operations should follow a mutation. `:tempids` will be
@@ -530,7 +530,7 @@ application (think Facebook “Add Friend”). Adding `:value` with a
 re-read. The guiding principle here shares common goals with
 [HATEOAS](https://en.wikipedia.org/wiki/HATEOAS).
 
-`:action` is a thunk that should transition the application state. *You
+`:action` is a function that takes no arguments, that should transition the application state. *You
 should never run side effects in the body of a mutate function
 yourself*. Doing so makes it more challenging for Om Next to provide
 reliable state management.
