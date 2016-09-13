@@ -520,7 +520,7 @@ the following into your Figwheel REPL:
 
 We first check that the key is a mutation that we actually
 implement. If it is we return a map containing two keys, `:value` as
-before and `:action` which is a thunk. Mutations should return a
+before and `:action` which is a thunk (please use another word or explain what a thunk is). Mutations should return a
 map for `:value`. This map can contain two keys – `:keys` and/or
 `:tempids`. The `:keys` vector is a convenience that communicates what
 read operations should follow a mutation. `:tempids` will be
