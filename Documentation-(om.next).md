@@ -596,11 +596,12 @@ reconciler's control.
 
 ```clj
 (om.next/merge! reconciler novelty)
+(om.next/merge! reconciler novelty query)
 ```
 
 Merge in novelty into the reconciler. The novelty should be in the
 correct shape (normalized or denormalized) depending the reconciler
-configuration. Affected component will be queued for re-render.
+configuration. Affected component will be queued for re-render. Query is useful when defining a custom `:merge` function for the reconciler.
 
 ### app-state
 
