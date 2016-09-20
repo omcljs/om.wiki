@@ -563,7 +563,7 @@ normalize the data with the query supplied by the root component.
   `ReactDOM.unmountComponentAtNode`. Can be switched out according to
   context, i.e. React Native.
 * `:shared` - a map of arbitrary values to be shared across all components, accessible to them via `(om/shared this)`. Comparable to om.now's `om/get-shared`
-* `:merge` - a function of four arguments: `reconciler`, `state`, `novelty`, `query`. Must return a map containing the following keys: `:keys`, `:next`, `:tempids`. This is the mechanism by which both the `merge!` function, and the callback passed into the reconciler's `:send` function, merge novelty back into app state. The default value for this is `default-merge`.
+* `:merge` - a function of four arguments: `reconciler`, `state`, `novelty`, `query`. This is the mechanism by which both the `merge!` function, and the callback passed into the reconciler's `:send` function, merge novelty back into app state. The default value for this is `default-merge`. Must return a map containing the following keys: `:keys`, `:next`, `:tempids`. `:keys` is a vector of keys in app state that have been affected by the merge. `:next` is the next app-state.
 
 ### reconciler?
 
