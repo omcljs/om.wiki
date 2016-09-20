@@ -549,7 +549,7 @@ normalize the data with the query supplied by the root component.
   user. If reconciler is given `IAtom` for `:state` this defaults to
   `false`.
 * `:remotes` - a vector logical remotes present in the system. Remotes
-  are simply user specified keywords.
+  are simply user specified keywords.  There is always a default remote called `:remote`.  By convention when adding remotes, we also list this default remote to make it's existence explicit.
 * `:send` - a function of two arguments. The first argument will be a
   map of remotes and the pending message to be sent. The second
   argument is a callback that can be invoked as many times as
