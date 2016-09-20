@@ -419,7 +419,7 @@ Finally we put it all together:
     {:state   {:search/results []}
      :parser  (om/parser {:read read})
      :send    (send-to-chan send-chan)
-     :remotes [:search]}))
+     :remotes [:remote :search]}))
 
 (search-loop send-chan)
 
