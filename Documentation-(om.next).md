@@ -322,7 +322,7 @@ Note that calling `computed` will replace any pre-existing computed properties.
 ```
 
 Return the computed properties on props. The first argument can be
-props or a component. The second argument an be a keyword or
+props or a component. The second argument can be a keyword or
 sequential collection of keys for deeply accessing the computed
 properties.
 
