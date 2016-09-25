@@ -56,3 +56,7 @@ We're following Relay & Falcor's rationale here: The server shouldn't push arbit
 ### What does `{:value {:keys []}}` do from a mutation result map
 
 `{:value {:keys []}}` does absolutely nothing. You can add this to your mutations as documentation on which keys you should put after a `transact!` call.
+
+### Why is boot complaining about not having a reader function for #js?
+
+This is likely to happen when prerendering your app server side using boot. This is a problem with boot: https://github.com/boot-clj/boot/issues/47. Thankfully, boot now comes with (boot.core/load-data-readers!) which should be placed in `build.boot` after the namespace declaration to properly load the data readers enclosed in om.
