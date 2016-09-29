@@ -452,7 +452,7 @@ after the transaction. The second argument is a **query expression** that
 includes mutation. The query expression should contain any additional
 keys which should be re-read following the mutations (e.g. `:todos/list`).
 These reads will schedule components which depend on the specified keys to
-re-render.
+re-render. Returns a map from mutation function symbols to maps including :query and :result entries, where result is the new application state after the application of the corresponding mutation function.
 
 ### force
 
