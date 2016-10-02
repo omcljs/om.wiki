@@ -55,6 +55,7 @@
 * **Reconciler**
   * [reconciler](#reconciler)
   * [reconciler?](#reconciler-2)
+  * [get-reconciler](#get-reconciler)
   * [add-root!](#add-root)
   * [remove-root!](#remove-root)
   * [merge!](#merge)
