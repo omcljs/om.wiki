@@ -67,3 +67,4 @@ Use `om/react-type` for both client and server-side rendering. If working purely
 
 For more information, see:
 https://github.com/ladderlife/cellophane#getting-a-component-instances-class--type
+and om.next's react-type implementation for both clojurescript and clojure.
