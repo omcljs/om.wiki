@@ -573,6 +573,14 @@ normalize the data with the query supplied by the root component.
 
 Returns true if the argument is a reconciler instance, false otherwise.
 
+### get-reconciler
+
+```clj
+(om.next/get-reconciler some-component)
+```
+
+Returns the reconciler that some-component belongs to.
+
 ### add-root!
 
 ```clj
