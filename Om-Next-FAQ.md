@@ -60,3 +60,10 @@ We're following Relay & Falcor's rationale here: The server shouldn't push arbit
 ### Why is boot complaining about not having a reader function for #js?
 
 This is likely to happen when prerendering your app server side using boot. This is a problem with boot: https://github.com/boot-clj/boot/issues/47. Thankfully, boot now comes with (boot.core/load-data-readers!) which should be placed in `build.boot` after the namespace declaration to properly load the data readers enclosed in om.
+
+### How do I get the class of a component instance?
+
+Use `om/react-type` for both client and server-side rendering. If working purely in clojurescript, the native function `type` will suffice, as the clojurescript implementation of `react-type` simplifies to just `type`. However, because server-side, components are implemented as `reify`s (as opposed to the client-side javascript classes), only `react-type` will suffice.
+
+For more information, see:
+https://github.com/ladderlife/cellophane#getting-a-component-instances-class--type
