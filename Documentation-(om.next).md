@@ -494,7 +494,7 @@ will return any component with the given property.
 (om.next/class->any reconciler SomeClass)
 ```
 
-A development time helper. Given a class return a matching component.
+A development time helper. Given a class return a matching component.  To find the component it will have to have been added to the reconciler via `add-root!`.
 
 ## Normalization / Denormalization (Default Database)
 
