@@ -420,10 +420,10 @@ worry we'll walk through all of it.
     (will-mount [_]
       (let [delete (om/get-state owner :delete)]
         (go (loop []
-          (let [contact (<! delete)]
-            (om/transact! data :contacts
-              (fn [xs] (vec (remove #(= contact %) xs))))
-            (recur))))))
+             (let [contact (<! delete)]
+               (om/transact! data :contacts
+                 (fn [xs] (vec (remove #(= contact %) xs))))
+               (recur))))))
     om/IRenderState
     (render-state [this {:keys [delete]}]
       (dom/div nil
