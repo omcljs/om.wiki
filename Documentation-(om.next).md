@@ -343,6 +343,15 @@ Given a component, return its ident
 
 Set component local state. Will schedule the component for re-render.
 
+### react-set-state!
+
+```clj
+(om.next/react-set-state! some-component {:foo :bar})
+(om.next/react-set-state! some-component {:foo :bar} #(println "some-callback"))
+```
+
+Perform a stock react `setState!` outside of the om.next "render loop". Useful for preventing state changes from interrupting animations.
+
 ### update-state!
 
 ```clj
