@@ -34,6 +34,7 @@
   * [get-computed](#get-computed)
   * [get-ident](#get-ident)
   * [set-state!](#set-state)
+  * [react-set-state!](#react-set-state)
   * [update-state!](#update-state)
   * [get-state](#get-state)
   * [get-rendered-state](#get-rendered-state)
