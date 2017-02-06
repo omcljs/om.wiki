@@ -416,7 +416,7 @@ mutations. Reads should return the requested application state,
 mutations should transition the application state to some new
 desired state and describe what changed.
 
-A parser is created from two functions that provides semantics for
+A parser is created from two functions that provide semantics for
 reads and mutations:
 
 ```clj
