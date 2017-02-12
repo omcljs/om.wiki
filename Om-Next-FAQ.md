@@ -73,6 +73,26 @@ and om.next's react-type implementation for both clojurescript and clojure.
 
 Sometimes you might want to bypass the batched asynchronous incremental rendering (phew!) of om.next. There are, as of this writing, three options to try:
 
-1. `(.forceUpdate this)`, where `this` is the component instance
-2. `(set om/*raf* (fn [f] ...))` where `f` is the reconciliation function. To immediately and synchronously render on changes, you would simply call f. e.g. `(f)`.
-3. `(om/force-root-render! reconciler)` this is your last resort, as it will re-render everything from root.
+#### Force Update
+```cljs
+(.forceUpdate this)
+```
+where `this` is the component instance
+
+#### Overriding *raf*
+```cljs
+(set om/*raf* (fn [f] ...))
+``` 
+where `f` is the reconciliation function. To immediately and synchronously render on changes, you would simply call f. e.g. `(f)`. Don't forget to call `(set om/*raf* nil)` to resume asynchronous rendering. If you want to perform the override just once:
+```cljs
+(set! om/*raf*
+    (fn [f]
+      (f)
+      (set! om/*raf* nil)))
+```
+
+#### Force Root Render
+```cljs
+(om/force-root-render! reconciler)
+``` 
+this is your last resort, as it will re-render everything from root.
