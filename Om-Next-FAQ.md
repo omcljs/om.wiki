@@ -75,4 +75,4 @@ Sometimes you might want to bypass the batched asynchronous incremental renderin
 
 1. `(.forceUpdate this)`, where `this` is the component instance
 2. `(set om/*raf* (fn [f] ...))` where `f` is the reconciliation function. To immediately and synchronously render on changes, you would simply call f. e.g. `(f)`.
-3 .`(om/force-root-render! reconciler)` this is your last resort, as it will re-render everything from root.
+3. `(om/force-root-render! reconciler)` this is your last resort, as it will re-render everything from root.
