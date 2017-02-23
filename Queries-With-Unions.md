@@ -21,7 +21,7 @@ configuration and will not cover setup.
 
 ## Heterogeneous Data
 
-Lets assume we are building a live dashboard which will host many
+Let's assume we are building a live dashboard which will host many
 different kinds of widgets. We'll see that this case does
 not actually present any challenges.
 
@@ -110,7 +110,7 @@ Add the following code to your file:
 Of these the only one that should be at all surprising is
 `DashboardItem`. Instead of returning a vector it returns a map.
 
-Lets use `om.next/get-query` to examine what the total query looks
+Let's use `om.next/get-query` to examine what the total query looks
 like via the Figwheel REPL:
 
 ```clj
