@@ -342,9 +342,9 @@ is an optional map of options.
 Only the following keys are allowed in `m`.
 
 `:key` - a keyword that will be used to lookup a value in `x` to
-be used as a [React key](http://facebook.github.io/react/docs/multiple-components.html#dynamic-children).
+be used as a [React key](https://facebook.github.io/react/docs/lists-and-keys.html#keys).
 
-`:react-key` - a value to use as a [React key](http://facebook.github.io/react/docs/multiple-components.html#dynamic-children).
+`:react-key` - a value to use as a [React key](https://facebook.github.io/react/docs/lists-and-keys.html#keys).
 
 `:fn` - a function to apply to `x` before invoking `f`.
 
