@@ -31,6 +31,7 @@
   * [react-type](#react-type)
   * [props](#props)
   * [computed](#computed)
+  * [children](#children)
   * [get-computed](#get-computed)
   * [get-ident](#get-ident)
   * [set-state!](#set-state)
@@ -315,6 +316,19 @@ Add computed information to props. Useful for passing down computed
 information like event handling callbacks and client only (non-remote)
 state. The first argument should be props, the second argument a map.
 Note that calling `computed` will replace any pre-existing computed properties.
+
+### children
+
+```clj
+(defui MyComponent
+  Object
+  (render [this]
+    (let [children (om/children this)]
+      children)))
+```
+
+Pass through child components/nodes as trailing arguments after props.
+Can be used to e.g. pass the body through to a modal component.
 
 ### get-computed
 
