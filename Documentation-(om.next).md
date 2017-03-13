@@ -31,8 +31,8 @@
   * [react-type](#react-type)
   * [props](#props)
   * [computed](#computed)
-  * [children](#children)
   * [get-computed](#get-computed)
+  * [children](#children)
   * [get-ident](#get-ident)
   * [set-state!](#set-state)
   * [react-set-state!](#react-set-state)
@@ -317,6 +317,18 @@ information like event handling callbacks and client only (non-remote)
 state. The first argument should be props, the second argument a map.
 Note that calling `computed` will replace any pre-existing computed properties.
 
+### get-computed
+
+```clj
+(let [{:keys [delete update]} (om/get-computed this)]
+  ...)
+```
+
+Return the computed properties on props. The first argument can be
+props or a component. The second argument can be a keyword or
+sequential collection of keys for deeply accessing the computed
+properties.
+
 ### children
 
 ```clj
@@ -329,18 +341,6 @@ Note that calling `computed` will replace any pre-existing computed properties.
 
 Pass through child components/nodes as trailing arguments after props.
 Can be used to e.g. pass the body through to a modal component.
-
-### get-computed
-
-```clj
-(let [{:keys [delete update]} (om/get-computed this)]
-  ...)
-```
-
-Return the computed properties on props. The first argument can be
-props or a component. The second argument can be a keyword or
-sequential collection of keys for deeply accessing the computed
-properties.
 
 ### get-ident
 
