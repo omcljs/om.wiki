@@ -344,6 +344,9 @@ Only the following keys are allowed in `m`.
 `:key` - a keyword that will be used to lookup a value in `x` to
 be used as a [React key](https://facebook.github.io/react/docs/lists-and-keys.html#keys).
 
+`:key-fn` - a function that will be applied to `x` to be used as a 
+[React key](https://facebook.github.io/react/docs/lists-and-keys.html#keys).
+
 `:react-key` - a value to use as a [React key](https://facebook.github.io/react/docs/lists-and-keys.html#keys).
 
 `:fn` - a function to apply to `x` before invoking `f`.
@@ -376,7 +379,9 @@ infinite loops in components constructed via `:instrument`.
 
 Conceptually the same as `om.core/build`, the only difference is that
 it returns a sequence of Om components. `xs` is a sequence of
-values. `f` and `m` are the same as `om.core/build`.
+values. `f` and `m` are the same as `om.core/build`. To avoid
+the warning "Each child in an array should have a unique “key” prop", 
+add either a `:key` or `:key-fn` to `m`.
 
 ### transact!
 
