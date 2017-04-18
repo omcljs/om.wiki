@@ -97,7 +97,7 @@ a REPL. If you are new to ClojureScript you may find this file a bit
 overwhelming. If you would like to know more, after this tutorial you
 may want to work through the ClojureScript
 [Quick Start](https://github.com/clojure/clojurescript/wiki/Quick-Start)
-to re-inforce fundamental ClojureScript concepts encountered in this
+to reinforce fundamental ClojureScript concepts encountered in this
 tutorial.
 
 ## Markup
