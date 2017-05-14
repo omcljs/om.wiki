@@ -1,3 +1,5 @@
+> Note: this tutorial is for **Om**, *not* Om Next
+
 This tutorial assumes familiarity with Clojure or ClojureScript. If
 you are not familiar with them, we recommend going through the
 [ClojureScript tutorial for Light Table](http://github.com/swannodette/lt-cljs-tutorial)
