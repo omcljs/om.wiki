@@ -51,6 +51,7 @@
   * [ref->components](#ref-components)
   * [ref->any](#ref-any)
   * [class->any](#class-any)
+  * [full-query](#full-query)
 * **Normalization / Denormalization (Default Database)**
   * [tree->db](#tree-db)
   * [db->tree](#db-tree)
@@ -519,6 +520,14 @@ will return any component with the given property.
 ```
 
 A development time helper. Given a class return a matching component.  To find the component it will have to have been added to the reconciler via `add-root!`.
+
+### full-query
+
+```clj
+(om.next/full-query Component)
+```
+
+Returns the absolute query for a given component, not relative like om.next/get-query.
 
 ## Normalization / Denormalization (Default Database)
 
