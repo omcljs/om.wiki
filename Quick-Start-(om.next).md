@@ -804,7 +804,7 @@ the second tutorial when you’re ready. The following tutorial shows
 how Om Next provides a powerful but simple tool for cutting across
 the component tree – identity:
 
-* [[Components, Identity & Normalization]]
+* [Components, Identity & Normalization](Components,-Identity-&-Normalization)
 
 Also, it may not be fully apparent how the Om Next architecture permits
 seamless integration of custom stores or remote services. The
