@@ -13,7 +13,7 @@
 ## Om Next
 
 * [[Quick Start (om.next)]]
-* [[Components, Identity & Normalization]]
+* [Components, Identity & Normalization](Components,-Identity-&-Normalization)
 * [[Queries With Unions]]
 * [[Remote Synchronization Tutorial]], HTTP Caching & Remote Integrations
 * [[Applying Property Based Testing to User Interfaces]]
