@@ -4,7 +4,7 @@
 ## Introduction
 
 The [[Quick Start (om.next)]] introduces Om Next
-fundamentals. [[Components, Identity & Normalization]] covers
+fundamentals. [Components, Identity & Normalization](Components,-Identity-&-Normalization) covers
 intermediate concepts. Both of these are necessary reading before
 proceeding.
 
