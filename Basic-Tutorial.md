@@ -295,7 +295,7 @@ After `app-state` let's add the following code:
       (dom/div nil
         (dom/h2 nil "Contact list")
         (apply dom/ul nil
-          (om/build-all contact-view (:contacts data)))))))
+          (om/build-all contacts-view (:contacts data)))))))
 ```
 
 To build an Om component we must use `om.core/build` for a single
